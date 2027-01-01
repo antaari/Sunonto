@@ -1,0 +1,1852 @@
+@prefix : <http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8#> .
+@prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix fabio: <http://purl.org/spar/fabio/> .
+@prefix lrmoo: <http://iflastandards.info/ns/lrm/lrmoo/> .
+@prefix ns1: <http://www.w3.org/2003/11/swrl#> .
+@prefix ns2: <http://swrl.stanford.edu/ontologies/3.3/swrla.owl#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sunonto: <http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+lrmoo:F30_Manifestation_Creation a owl:Class ;
+    rdfs:subClassOf crm:E65_Creation .
+
+lrmoo:R16_created a owl:ObjectProperty ;
+    rdfs:domain lrmoo:F27_Work_Creation ;
+    rdfs:range lrmoo:F1_Work ;
+    owl:inverseOf lrmoo:R16i_was_created_by .
+
+lrmoo:R3_is_realised_in a owl:ObjectProperty ;
+    rdfs:domain lrmoo:F1_Work ;
+    rdfs:range lrmoo:F2_Expression ;
+    owl:inverseOf lrmoo:R3i_realises .
+
+lrmoo:R4_embodies a owl:ObjectProperty ;
+    rdfs:domain lrmoo:F3_Manifestation ;
+    rdfs:range lrmoo:F2_Expression ;
+    owl:inverseOf lrmoo:R4i_is_embodied_in .
+
+lrmoo:R76_is_derivative_of a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:domain lrmoo:F2_Expression ;
+    rdfs:range lrmoo:F2_Expression ;
+    owl:inverseOf lrmoo:R76i_has_derivative .
+
+ns2:isRuleEnabled a owl:AnnotationProperty .
+
+crm:P102_has_title a owl:ObjectProperty ;
+    rdfs:domain lrmoo:F2_Expression ;
+    rdfs:range crm:E35_Title ;
+    owl:inverseOf crm:P102i_is_title_of .
+
+crm:P14_carried_out_by a owl:ObjectProperty ;
+    rdfs:domain crm:E7_Activity ;
+    rdfs:range crm:E39_Actor ;
+    owl:inverseOf crm:P14i_performed .
+
+crm:P190_has_symbolic_content a owl:DatatypeProperty ;
+    rdfs:domain crm:E90_Symbolic_Object ;
+    rdfs:range xsd:string .
+
+crm:P32_used_general_technique a owl:ObjectProperty ;
+    rdfs:domain crm:E7_Activity ;
+    rdfs:range crm:E55_Type ;
+    owl:inverseOf crm:P32i_was_technique_of .
+
+crm:hasInfluence a owl:ObjectProperty ;
+    rdfs:domain sunonto:Incipit ;
+    rdfs:range sunonto:Influence .
+
+crm:hasRealLanguage a owl:ObjectProperty ;
+    rdfs:domain lrmoo:F2_Expression ;
+    rdfs:range crm:RealLanguage ;
+    rdfs:subPropertyOf crm:P72_has_language .
+
+<http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8> a owl:Ontology .
+
+sunonto:APO a crm:E39_Actor,
+        owl:NamedIndividual ;
+    sunonto:appearsInFrame sunonto:FrameChapter06 .
+
+sunonto:AfterwordCreation a lrmoo:F28_Expression_Creation,
+        owl:NamedIndividual ;
+    crm:P14_carried_out_by sunonto:GiovanniRaboni .
+
+sunonto:AlbergoDelGiglioMarino a crm:E53_Place,
+        owl:NamedIndividual ;
+    sunonto:appearsInIncipit sunonto:Incipit03 ;
+    sunonto:isFictional true .
+
+sunonto:AlexZinnober a owl:Class ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:oneOf ( sunonto:AlexZinnober01 ) ] .
+
+sunonto:Alexandra a crm:E39_Actor,
+        owl:NamedIndividual ;
+    sunonto:appearsInFrame sunonto:FrameChapter09 ;
+    sunonto:hasAlternate sunonto:Corinna .
+
+sunonto:AlexandreDumas a sunonto:RealAuthor,
+        owl:NamedIndividual .
+
+sunonto:Alfonsina a crm:E39_Actor,
+        owl:NamedIndividual ;
+    sunonto:appearsInFrame sunonto:FrameChapter09 ;
+    sunonto:hasAlternate sunonto:Corinna .
+
+sunonto:Amaranta a owl:Class ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:oneOf ( sunonto:Amaranta01 sunonto:Amaranta02 ) ] .
+
+sunonto:AnacletaHigueras a owl:Class ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:oneOf ( sunonto:AnacletaHigueras01 ) ] .
+
+sunonto:Antaguitania a sunonto:FictionalPlace,
+        owl:NamedIndividual ;
+    sunonto:appearsInFrame sunonto:FrameChapter09 .
+
+sunonto:ArkadianPorphyritch a crm:E39_Actor,
+        owl:NamedIndividual ;
+    sunonto:appearsInFrame sunonto:FrameChapter10 .
+
+sunonto:Armida a owl:Class ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:oneOf ( sunonto:ExSignoraMarne ) ] .
+
+sunonto:ArsMagnaCreation a lrmoo:F28_Expression_Creation,
+        owl:NamedIndividual ;
+    lrmoo:R17_created sunonto:ArsMagnaLucisEtUmbrae ;
+    crm:P14_carried_out_by sunonto:AthanasiusKircher .
+
+sunonto:Bar a crm:E53_Place,
+        owl:NamedIndividual ;
+    sunonto:appearsInFrame sunonto:FrameChapter05,
+        sunonto:FrameChapter06,
+        sunonto:FrameChapter07 ;
+    sunonto:appearsInIncipit sunonto:Incipit01 ;
+    sunonto:isFictional true .
+
+sunonto:Belgio a crm:E53_Place,
+        owl:NamedIndividual ;
+    sunonto:appearsInIncipit sunonto:Incipit02 ;
+    sunonto:isFictional false .
+
+sunonto:Belvedere a crm:E53_Place,
+        owl:NamedIndividual ;
+    sunonto:appearsInIncipit sunonto:Incipit03 ;
+    sunonto:isFictional true .
+
+sunonto:Bernadette a owl:Class ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:oneOf ( sunonto:Bernadette01 ) ] .
+
+sunonto:Campus a crm:E53_Place,
+        owl:NamedIndividual ;
+    sunonto:appearsInIncipit sunonto:Incipit06 ;
+    sunonto:isFictional true .
+
+sunonto:Casa a owl:NamedIndividual ;
+    sunonto:appearsInFrame sunonto:FrameChapter01 ;
+    sunonto:appearsInIncipit sunonto:Incipit06 ;
+    sunonto:isFictional true .
+
+sunonto:CasaEditrice a owl:NamedIndividual ;
+    sunonto:appearsInFrame sunonto:FrameChapter05 ;
+    sunonto:isFictional true .
+
+sunonto:CasaLettrice a crm:E53_Place,
+        owl:NamedIndividual ;
+    sunonto:appearsInFrame sunonto:FrameChapter07 ;
+    sunonto:isFictional true .
+
+sunonto:CedarStreet a crm:E53_Place,
+        owl:NamedIndividual ;
+    sunonto:appearsInIncipit sunonto:Incipit06 .
+
+sunonto:Chapter01 a fabio:BookChapter,
+        owl:NamedIndividual ;
+    sunonto:contains sunonto:FrameChapter01,
+        sunonto:Incipit01 ;
+    sunonto:hasNext sunonto:Chapter02 .
+
+sunonto:Chicago a crm:E53_Place,
+        owl:NamedIndividual ;
+    sunonto:appearsInIncipit sunonto:Incipit05 ;
+    sunonto:isFictional false .
+
+sunonto:ChiesaSantApollonia a crm:E53_Place,
+        owl:NamedIndividual ;
+    sunonto:appearsInIncipit sunonto:Incipit04 .
+
+sunonto:CommissarioGorin a owl:Class ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:oneOf ( sunonto:CommissarioGorin01 ) ] .
+
+sunonto:DelittoecastigoCreation a lrmoo:F28_Expression_Creation,
+        owl:NamedIndividual ;
+    lrmoo:R17_created sunonto:DelittoECastigo ;
+    crm:P14_carried_out_by sunonto:Dostoevskij .
+
+sunonto:DemagianaturaliCreation a lrmoo:F28_Expression_Creation,
+        owl:NamedIndividual ;
+    lrmoo:R17_created sunonto:DeMagiaNaturali ;
+    crm:P14_carried_out_by sunonto:GiovanniBattistadellaPorta .
+
+sunonto:DonAnastasioZamora a owl:Class ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:oneOf ( sunonto:DonAnastasioZamora01 ) ] .
+
+sunonto:DonaJazmina a owl:Class ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:oneOf ( sunonto:DonaJazmina01 ) ] .
+
+sunonto:DottorCavedagna a owl:NamedIndividual ;
+    sunonto:appearsInFrame sunonto:FrameChapter05,
+        sunonto:FrameChapter06 ;
+    sunonto:hasRole sunonto:AssistantRole .
+
+sunonto:DottorMarne a owl:Class ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:oneOf ( sunonto:DottorMarne01 ) ] .
+
+sunonto:Elfrida a owl:Class ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:oneOf ( sunonto:Elfrida01 ) ] .
+
+sunonto:ErmesMarana a crm:E39_Actor,
+        owl:NamedIndividual ;
+    sunonto:appearsInFrame sunonto:FrameChapter06,
+        sunonto:FrameChapter07 ;
+    sunonto:hasRole sunonto:AntagonistRole .
+
+sunonto:FaustinoHigueras a owl:Class ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:oneOf ( sunonto:FaustinoHigueras01 ) ] .
+
+sunonto:Fontainebleau a crm:E53_Place,
+        owl:NamedIndividual ;
+    sunonto:appearsInIncipit sunonto:Incipit05 ;
+    sunonto:isFictional false .
+
+sunonto:Forgery a sunonto:TextualActivity,
+        owl:NamedIndividual .
+
+sunonto:FrameAntagonist a owl:Class ;
+    rdfs:subClassOf sunonto:FrameCharacter ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( sunonto:FrameCharacter [ a owl:Restriction ;
+                        owl:hasValue sunonto:AntagonistRole ;
+                        owl:onProperty sunonto:hasRole ] ) ] .
+
+sunonto:FrameAssistant a owl:Class ;
+    rdfs:subClassOf sunonto:FrameCharacter ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( sunonto:FrameCharacter [ a owl:Restriction ;
+                        owl:hasValue sunonto:AssistantRole ;
+                        owl:onProperty sunonto:hasRole ] ) ] .
+
+sunonto:FrameCoprotagonist a owl:Class ;
+    rdfs:subClassOf sunonto:FrameCharacter ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( sunonto:FrameCharacter [ a owl:Restriction ;
+                        owl:hasValue sunonto:CoprotagonistRole ;
+                        owl:onProperty sunonto:hasRole ] ) ] .
+
+sunonto:FrameObjectOfWill a owl:Class ;
+    rdfs:subClassOf sunonto:FrameCharacter ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( sunonto:FrameCharacter [ a owl:Restriction ;
+                        owl:hasValue sunonto:ObjectOfWillRole ;
+                        owl:onProperty sunonto:hasRole ] ) ] .
+
+sunonto:FramePlace a owl:Class ;
+    rdfs:subClassOf crm:E53_Place ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( crm:E53_Place [ a owl:Restriction ;
+                        owl:onProperty sunonto:appearsInFrame ;
+                        owl:someValuesFrom sunonto:Frame ] ) ] .
+
+sunonto:FrameProtagonist a owl:Class ;
+    rdfs:subClassOf sunonto:FrameCharacter ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( sunonto:FrameCharacter [ a owl:Restriction ;
+                        owl:hasValue sunonto:ProtagonistRole ;
+                        owl:onProperty sunonto:hasRole ] ) ] .
+
+sunonto:Franziska a owl:Class ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:oneOf ( sunonto:Franziska01 ) ] .
+
+sunonto:Galliani a owl:NamedIndividual ;
+    sunonto:appearsInFrame sunonto:FrameChapter04 ;
+    sunonto:hasRole sunonto:AssistantRole .
+
+sunonto:Gertrude a crm:E39_Actor,
+        owl:NamedIndividual ;
+    sunonto:appearsInFrame sunonto:FrameChapter09 ;
+    sunonto:hasAlternate sunonto:Corinna .
+
+sunonto:GiardinodiGiada a crm:E53_Place,
+        owl:NamedIndividual ;
+    sunonto:appearsInIncipit sunonto:Incipit05 .
+
+sunonto:GrosvenorAvenue a crm:E53_Place,
+        owl:NamedIndividual ;
+    sunonto:appearsInIncipit sunonto:Incipit06 .
+
+sunonto:HillsideDrive a crm:E53_Place,
+        owl:NamedIndividual ;
+    sunonto:appearsInIncipit sunonto:Incipit06 .
+
+sunonto:Incipit01Creation a lrmoo:F28_Expression_Creation,
+        owl:NamedIndividual ;
+    lrmoo:R17_created sunonto:Incipit01 ;
+    crm:P14_carried_out_by sunonto:ItaloCalvinoIntradiegetic .
+
+sunonto:Incipit02Creation a lrmoo:F28_Expression_Creation,
+        owl:NamedIndividual ;
+    lrmoo:R17_created sunonto:Incipit02 ;
+    crm:P14_carried_out_by sunonto:TazioBazakbal .
+
+sunonto:Incipit03Creation a lrmoo:F28_Expression_Creation,
+        owl:NamedIndividual ;
+    lrmoo:R17_created sunonto:Incipit03 ;
+    crm:P14_carried_out_by sunonto:UkkoAhti .
+
+sunonto:Incipit04Creation a lrmoo:F28_Expression_Creation,
+        owl:NamedIndividual ;
+    lrmoo:R17_created sunonto:Incipit04 ;
+    crm:P14_carried_out_by sunonto:VortsViljandi ;
+    crm:P32_used_general_technique sunonto:Translation .
+
+sunonto:Incipit05Creation a lrmoo:F28_Expression_Creation,
+        owl:NamedIndividual ;
+    lrmoo:R17_created sunonto:Incipit05 ;
+    crm:P14_carried_out_by sunonto:BertrandVandelverde ;
+    crm:P32_used_general_technique sunonto:Translation .
+
+sunonto:Incipit06Creation a lrmoo:F28_Expression_Creation,
+        owl:NamedIndividual ;
+    lrmoo:R17_created sunonto:Incipit06 ;
+    crm:P14_carried_out_by sunonto:SilasFlannery ;
+    crm:P32_used_general_technique sunonto:Imitation .
+
+sunonto:Incipit07Creation a lrmoo:F28_Expression_Creation,
+        owl:NamedIndividual ;
+    lrmoo:R17_created sunonto:Incipit07 ;
+    crm:P14_carried_out_by sunonto:SilasFlannery .
+
+sunonto:Incipit08Creation a lrmoo:F28_Expression_Creation,
+        owl:NamedIndividual ;
+    lrmoo:R17_created sunonto:Incipit08 ;
+    crm:P14_carried_out_by sunonto:TakakumiIkoka .
+
+sunonto:Incipit09Creation a lrmoo:F28_Expression_Creation,
+        owl:NamedIndividual ;
+    lrmoo:R17_created sunonto:Incipit09 ;
+    crm:P14_carried_out_by sunonto:CalixtoBandera .
+
+sunonto:Incipit10Creation a lrmoo:F28_Expression_Creation,
+        owl:NamedIndividual ;
+    lrmoo:R17_created sunonto:Incipit10 ;
+    crm:P14_carried_out_by sunonto:AnatolyAnatolin .
+
+sunonto:IncipitAntagonist a owl:Class ;
+    rdfs:subClassOf sunonto:IncipitCharacter ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( sunonto:IncipitCharacter [ a owl:Restriction ;
+                        owl:hasValue sunonto:AntagonistRole ;
+                        owl:onProperty sunonto:hasRole ] ) ] .
+
+sunonto:IncipitAssistant a owl:Class ;
+    rdfs:subClassOf sunonto:IncipitCharacter ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( sunonto:IncipitCharacter [ a owl:Restriction ;
+                        owl:hasValue sunonto:AssistantRole ;
+                        owl:onProperty sunonto:hasRole ] ) ] .
+
+sunonto:IncipitCoprotagonist a owl:Class ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( sunonto:IncipitCharacter [ a owl:Restriction ;
+                        owl:hasValue sunonto:CoprotagonistRole ;
+                        owl:onProperty sunonto:hasRole ] ) ] .
+
+sunonto:IncipitObjectOfWill a owl:Class ;
+    rdfs:subClassOf sunonto:IncipitCharacter ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( sunonto:IncipitCharacter [ a owl:Restriction ;
+                        owl:hasValue sunonto:ObjectOfWillRole ;
+                        owl:onProperty sunonto:hasRole ] ) ] .
+
+sunonto:IncipitPlace a owl:Class ;
+    rdfs:subClassOf crm:E53_Place ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( crm:E53_Place [ a owl:Restriction ;
+                        owl:onProperty sunonto:appearsInIncipit ;
+                        owl:someValuesFrom sunonto:Incipit ] ) ] .
+
+sunonto:IncipitProtagonist a owl:Class ;
+    rdfs:subClassOf sunonto:IncipitCharacter ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( sunonto:IncipitCharacter [ a owl:Restriction ;
+                        owl:hasValue sunonto:ProtagonistRole ;
+                        owl:onProperty sunonto:hasRole ] ) ] .
+
+sunonto:Irenio a owl:NamedIndividual ;
+    sunonto:appearsInFrame sunonto:FrameChapter03,
+        sunonto:FrameChapter07 ;
+    sunonto:hasRole sunonto:AssistantRole .
+
+sunonto:IrinaPiperin a owl:Class ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:oneOf ( sunonto:IrinaPiperin01 ) ] .
+
+sunonto:IrnerioAutonymo a owl:NamedIndividual ;
+    sunonto:appearsInFrame sunonto:FrameChapter03,
+        sunonto:FrameChapter07 ;
+    sunonto:hasRole sunonto:CoprotagonistRole .
+
+sunonto:Jacinta a owl:Class ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:oneOf ( sunonto:Jacinta01 ) ] .
+
+sunonto:JamesJoyce a sunonto:RealAuthor,
+        owl:NamedIndividual .
+
+sunonto:Jojo a owl:Class ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:oneOf ( sunonto:Jojo01 ) ] .
+
+sunonto:Lago a sunonto:RealPlace,
+        owl:NamedIndividual ;
+    sunonto:appearsInIncipit sunonto:Incipit08 ;
+    sunonto:isFictional false .
+
+sunonto:LemilleeunanotteCreation a lrmoo:F28_Expression_Creation,
+        owl:NamedIndividual ;
+    lrmoo:R17_created sunonto:LeMilleEUnaNotte ;
+    crm:P14_carried_out_by sunonto:LeMilleEUnaNotteAuthor .
+
+sunonto:Lettore a crm:E39_Actor,
+        owl:NamedIndividual ;
+    sunonto:appearsInFrame sunonto:FrameChapter01,
+        sunonto:FrameChapter02,
+        sunonto:FrameChapter03,
+        sunonto:FrameChapter04,
+        sunonto:FrameChapter05,
+        sunonto:FrameChapter06,
+        sunonto:FrameChapter07,
+        sunonto:FrameChapter08,
+        sunonto:FrameChapter09,
+        sunonto:FrameChapter10,
+        sunonto:FrameChapter11,
+        sunonto:FrameChapter12 ;
+    sunonto:hasRole sunonto:ProtagonistRole .
+
+sunonto:LettriceSullaSdraio a crm:E39_Actor,
+        owl:NamedIndividual ;
+    sunonto:appearsInFrame sunonto:FrameChapter08 ;
+    sunonto:isUnknown true ;
+    sunonto:resembles sunonto:Lettrice .
+
+sunonto:Librarian a crm:E39_Actor,
+        owl:NamedIndividual ;
+    sunonto:appearsInFrame sunonto:FrameChapter02 ;
+    sunonto:isUnknown true .
+
+sunonto:Libreria a owl:NamedIndividual ;
+    sunonto:appearsInFrame sunonto:FrameChapter01,
+        sunonto:FrameChapter02 ;
+    sunonto:isFictional true .
+
+sunonto:Lorna a owl:Class ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:oneOf ( sunonto:Lorna01 sunonto:Lorna02 ) ] .
+
+sunonto:Macao a crm:E53_Place,
+        owl:NamedIndividual ;
+    sunonto:appearsInIncipit sunonto:Incipit05 ;
+    sunonto:isFictional false .
+
+sunonto:Makiko a owl:Class ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:oneOf ( sunonto:Makiko01 ) ] .
+
+sunonto:MapleRoad a crm:E53_Place,
+        owl:NamedIndividual ;
+    sunonto:appearsInIncipit sunonto:Incipit06 .
+
+sunonto:MaranaDossier a sunonto:OtherFragments,
+        owl:NamedIndividual ;
+    sunonto:appearsInFrame sunonto:FrameChapter06 .
+
+sunonto:Modification a sunonto:TextualActivity,
+        owl:NamedIndividual .
+
+sunonto:MoglieSultano a crm:E39_Actor,
+        owl:NamedIndividual ;
+    sunonto:appearsInFrame sunonto:FrameChapter06 ;
+    sunonto:resembles sunonto:Lettrice .
+
+sunonto:MorjorieStubbs a owl:Class ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:oneOf ( sunonto:MorjotieStubbs01 ) ] .
+
+sunonto:Nacho a owl:Class ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:oneOf ( sunonto:Nacho01 ) ] .
+
+sunonto:NovelGorup a owl:Class ;
+    rdfs:subClassOf crm:E74_Group ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( crm:E74_Group [ a owl:Restriction ;
+                        owl:onProperty sunonto:appearsIn ;
+                        owl:someValuesFrom fabio:BookChapter ] ) ] .
+
+sunonto:NuovoTitania a crm:E53_Place,
+        owl:NamedIndividual ;
+    sunonto:appearsInIncipit sunonto:Incipit04 .
+
+sunonto:OEPHLW a crm:E74_Group,
+        owl:NamedIndividual ;
+    sunonto:appearsInFrame sunonto:FrameChapter06 .
+
+sunonto:Omero a sunonto:RealAuthor,
+        owl:NamedIndividual .
+
+sunonto:Oquedal a sunonto:FictionalPlace,
+        owl:NamedIndividual ;
+    sunonto:appearsInIncipit sunonto:Incipit09 ;
+    sunonto:isFictional true .
+
+sunonto:OsservatorioMeteorologico a crm:E53_Place,
+        owl:NamedIndividual ;
+    sunonto:appearsInIncipit sunonto:Incipit03 ;
+    sunonto:isFictional true .
+
+sunonto:OsteriaLaStellaDellaSvezia a crm:E53_Place,
+        owl:NamedIndividual ;
+    sunonto:appearsInIncipit sunonto:Incipit03 ;
+    sunonto:isFictional true .
+
+sunonto:Parigi a crm:E53_Place,
+        owl:NamedIndividual ;
+    sunonto:appearsInIncipit sunonto:Incipit05 ;
+    sunonto:isFictional false .
+
+sunonto:PensioneKudgiwa a crm:E53_Place,
+        owl:NamedIndividual ;
+    sunonto:appearsInIncipit sunonto:Incipit03 ;
+    sunonto:isFictional true .
+
+sunonto:Petkwo a crm:E53_Place,
+        owl:NamedIndividual ;
+    sunonto:isFictional true .
+
+sunonto:Plotino a sunonto:RealAuthor,
+        owl:NamedIndividual .
+
+sunonto:PonteDiBercy a crm:E53_Place,
+        owl:NamedIndividual ;
+    sunonto:appearsInIncipit sunonto:Incipit05 ;
+    sunonto:isFictional false .
+
+sunonto:PostfazioneCreation a lrmoo:F28_Expression_Creation,
+        owl:NamedIndividual ;
+    lrmoo:R17_created sunonto:Postfazione ;
+    crm:P14_carried_out_by sunonto:GiovanniRaboni .
+
+sunonto:PrefaceCreation a lrmoo:F28_Expression_Creation,
+        owl:NamedIndividual ;
+    lrmoo:R17_created sunonto:Preface ;
+    crm:P14_carried_out_by sunonto:ItaloCalvinoExtradiegetic .
+
+sunonto:ProfessorKawasaki a owl:Class ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:oneOf ( sunonto:ProfessorKawasaki01 ) ] .
+
+sunonto:Prospettiva a sunonto:FictionalPlace,
+        owl:NamedIndividual ;
+    sunonto:appearsInIncipit sunonto:Incipit10 ;
+    sunonto:isFictional true .
+
+sunonto:RuediLoSvizzero a owl:Class ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:oneOf ( sunonto:RuediLoSvizzero01 ) ] .
+
+sunonto:SeUnaNotteDInvernoOperaCreation a lrmoo:F27_Work_Creation,
+        owl:NamedIndividual ;
+    lrmoo:R16_created sunonto:SeUnaNotteDInvernoOpera .
+
+sunonto:SeUnaNotteDinvernoCreation a lrmoo:F28_Expression_Creation,
+        owl:NamedIndividual ;
+    lrmoo:R17_created sunonto:SeUnaNotteDInvernoLibro ;
+    crm:P14_carried_out_by sunonto:ItaloCalvinoExtradiegetic .
+
+sunonto:SezioneD a sunonto:FictionalPlace,
+        owl:NamedIndividual ;
+    sunonto:appearsInIncipit sunonto:Incipit10 ;
+    sunonto:isFictional true .
+
+sunonto:Sheila a crm:E39_Actor,
+        owl:NamedIndividual ;
+    sunonto:appearsInFrame sunonto:FrameChapter09 ;
+    sunonto:hasAlternate sunonto:Corinna .
+
+sunonto:Sibylle a owl:Class ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:oneOf ( sunonto:Sibylle01 ) ] .
+
+sunonto:SignorKauderer a owl:Class ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:oneOf ( sunonto:Kauderer01 sunonto:Kauderer02 ) ] .
+
+sunonto:SignorOkeda a owl:Class ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:oneOf ( sunonto:SignorOkeda01 ) ] .
+
+sunonto:SignoraMiyagi a owl:Class ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:oneOf ( sunonto:SignoraMiyagi01 ) ] .
+
+sunonto:SilasJournalCreation a lrmoo:F28_Expression_Creation,
+        owl:NamedIndividual ;
+    lrmoo:R17_created sunonto:SilasJournal ;
+    crm:P14_carried_out_by sunonto:SilasFlannery .
+
+sunonto:SirDavidBrewster a owl:NamedIndividual ;
+    crm:P14i_performed sunonto:TreatiseCreation .
+
+sunonto:StanzaCatoptrica a crm:E53_Place,
+        owl:NamedIndividual ;
+    sunonto:appearsInIncipit sunonto:Incipit07 .
+
+sunonto:Stazione a crm:E53_Place,
+        owl:NamedIndividual ;
+    sunonto:appearsInIncipit sunonto:Incipit01 ;
+    sunonto:isFictional true .
+
+sunonto:Università a owl:NamedIndividual ;
+    sunonto:appearsInFrame sunonto:FrameChapter03 ;
+    sunonto:isFictional true .
+
+sunonto:UnknownAuthor a owl:Class ;
+    rdfs:subClassOf sunonto:Author ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( sunonto:Author [ a owl:Restriction ;
+                        owl:hasValue true ;
+                        owl:onProperty sunonto:isUnknown ] ) ] .
+
+sunonto:UzziTuzii a crm:E39_Actor,
+        owl:NamedIndividual ;
+    sunonto:appearsInFrame sunonto:FrameChapter03,
+        sunonto:FrameChapter04 .
+
+sunonto:Valeriano a owl:Class ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:oneOf ( sunonto:Valeriano01 ) ] .
+
+sunonto:VladaTatarescu a owl:Class ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:oneOf ( sunonto:VladaTatarescu01 ) ] .
+
+sunonto:Will01 a sunonto:Willing,
+        owl:NamedIndividual ;
+    crm:P14_carried_out_by sunonto:Lettrice ;
+    sunonto:appearsInFrame sunonto:FrameChapter02 ;
+    sunonto:expresses sunonto:ConcreteWill .
+
+sunonto:Will02 a sunonto:Willing,
+        owl:NamedIndividual ;
+    crm:P14_carried_out_by sunonto:Lettrice ;
+    sunonto:appearsInFrame sunonto:FrameChapter04 ;
+    sunonto:expresses sunonto:UndefinedWill .
+
+sunonto:Will03 a sunonto:Willing,
+        owl:NamedIndividual ;
+    crm:P14_carried_out_by sunonto:Lettrice ;
+    sunonto:appearsInFrame sunonto:FrameChapter05 ;
+    sunonto:expresses sunonto:PlantWill .
+
+sunonto:Will04 a sunonto:Willing,
+        owl:NamedIndividual ;
+    crm:P14_carried_out_by sunonto:Bagnante ;
+    sunonto:appearsInFrame sunonto:FrameChapter06 ;
+    sunonto:expresses sunonto:DiscomfortWIll .
+
+sunonto:Will05 a sunonto:Willing,
+        owl:NamedIndividual ;
+    crm:P14_carried_out_by sunonto:Lettrice ;
+    sunonto:appearsInFrame sunonto:FrameChapter07 ;
+    sunonto:expresses sunonto:ChessWIll .
+
+sunonto:Will06 a sunonto:Willing,
+        owl:NamedIndividual ;
+    crm:P14_carried_out_by sunonto:Lettrice ;
+    sunonto:appearsInFrame sunonto:FrameChapter08 ;
+    sunonto:expresses sunonto:TransparencyWill .
+
+sunonto:Will07 a sunonto:Willing,
+        owl:NamedIndividual ;
+    crm:P14_carried_out_by sunonto:Lettrice ;
+    sunonto:appearsInFrame sunonto:FrameChapter10 ;
+    sunonto:expresses sunonto:EndWill .
+
+sunonto:Writing a sunonto:TextualActivity,
+        owl:NamedIndividual .
+
+sunonto:ZwidaOzkart a owl:Class ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:oneOf ( sunonto:Zwida01 sunonto:Zwida02 ) ] .
+
+sunonto:assertedBy a owl:AnnotationProperty .
+
+sunonto:contains a owl:ObjectProperty ;
+    rdfs:domain fabio:BookChapter ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( sunonto:Frame sunonto:Incipit ) ] ;
+    owl:inverseOf sunonto:isContained .
+
+sunonto:hasFictionalLanguage a owl:ObjectProperty ;
+    rdfs:domain lrmoo:F2_Expression ;
+    rdfs:range crm:FictionalLanguage ;
+    rdfs:subPropertyOf crm:P72_has_language .
+
+sunonto:hasNext a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:domain fabio:BookChapter ;
+    rdfs:range fabio:BookChapter ;
+    owl:inverseOf sunonto:hasPrevious .
+
+sunonto:hasObject a owl:AnnotationProperty .
+
+sunonto:hasPredicate a owl:AnnotationProperty .
+
+sunonto:hasSubject a owl:AnnotationProperty .
+
+sunonto:isResembled a owl:ObjectProperty ;
+    rdfs:domain crm:E39_Actor ;
+    rdfs:range crm:E39_Actor ;
+    owl:inverseOf sunonto:resembles .
+
+<http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/«io»> a owl:Class ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:oneOf ( sunonto:ImplicitProtagonist ) ] .
+
+owl:topObjectProperty a owl:ObjectProperty ;
+    rdfs:label "topObjectProperty" ;
+    rdfs:comment "The object property that relates every two individuals." ;
+    rdfs:domain owl:Thing ;
+    rdfs:isDefinedBy owl: ;
+    rdfs:range owl:Thing .
+
+lrmoo:R16i_was_created_by a owl:ObjectProperty ;
+    rdfs:domain lrmoo:F1_Work ;
+    rdfs:range lrmoo:F27_Work_Creation .
+
+lrmoo:R17i_was_created_by a owl:ObjectProperty ;
+    rdfs:domain lrmoo:F2_Expression ;
+    rdfs:range lrmoo:F28_Expression_Creation .
+
+lrmoo:R3i_realises a owl:ObjectProperty ;
+    rdfs:domain lrmoo:F2_Expression ;
+    rdfs:range lrmoo:F1_Work .
+
+lrmoo:R4i_is_embodied_in a owl:ObjectProperty ;
+    rdfs:domain lrmoo:F2_Expression ;
+    rdfs:range lrmoo:F3_Manifestation .
+
+lrmoo:R76i_has_derivative a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:domain lrmoo:F2_Expression ;
+    rdfs:range lrmoo:F2_Expression .
+
+crm:ExtinctLanguage a owl:Class ;
+    rdfs:subClassOf crm:RealLanguage .
+
+crm:FictionalLanguage a owl:Class ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( crm:E56_Language [ a owl:Restriction ;
+                        owl:hasValue true ;
+                        owl:onProperty sunonto:isFictional ] ) ] .
+
+crm:P102i_is_title_of a owl:ObjectProperty ;
+    rdfs:domain crm:E35_Title ;
+    rdfs:range lrmoo:F2_Expression .
+
+crm:P32i_was_technique_of a owl:ObjectProperty ;
+    rdfs:domain crm:E55_Type ;
+    rdfs:range crm:E7_Activity .
+
+sunonto:ATreatiseOnNewPhilosophicalInstruments a dcterms:BibliographicResource,
+        owl:NamedIndividual .
+
+sunonto:AbitatoMalbork a sunonto:IncipitTitle,
+        owl:NamedIndividual ;
+    crm:P190_has_symbolic_content "Fuori dall'abitato di malbork" .
+
+sunonto:Afterword a owl:Class ;
+    rdfs:subClassOf sunonto:RealExpression .
+
+sunonto:AlexZinnober01 a crm:E39_Actor,
+        owl:NamedIndividual ;
+    sunonto:appearsInIncipit sunonto:Incipit04 ;
+    sunonto:hasRole sunonto:ProtagonistRole .
+
+sunonto:Amaranta01 a crm:E39_Actor,
+        owl:NamedIndividual ;
+    sunonto:appearsInIncipit sunonto:Incipit09 ;
+    sunonto:hasRole sunonto:ObjectOfWillRole .
+
+sunonto:Amaranta02 a crm:E39_Actor,
+        owl:NamedIndividual ;
+    sunonto:appearsInIncipit sunonto:Incipit10 ;
+    sunonto:hasRole sunonto:ObjectOfWillRole .
+
+sunonto:AnacletaHigueras01 a crm:E39_Actor,
+        owl:NamedIndividual ;
+    sunonto:appearsInIncipit sunonto:Incipit09 .
+
+sunonto:AnatolyAnatolin a owl:NamedIndividual ;
+    sunonto:appearsInFrame sunonto:FrameChapter10 .
+
+sunonto:ArsMagnaLucisEtUmbrae a dcterms:BibliographicResource,
+        owl:NamedIndividual .
+
+sunonto:AthanasiusKircher a owl:NamedIndividual .
+
+sunonto:Bagnante a crm:E39_Actor,
+        owl:NamedIndividual ;
+    sunonto:appearsInFrame sunonto:FrameChapter06 ;
+    sunonto:isUnknown true ;
+    sunonto:resembles sunonto:Lettrice .
+
+sunonto:Bernadette01 a crm:E39_Actor,
+        owl:NamedIndividual ;
+    sunonto:appearsInIncipit sunonto:Incipit05 ;
+    sunonto:hasRole sunonto:AssistantRole .
+
+sunonto:BertrandVandelverde a owl:NamedIndividual ;
+    sunonto:appearsInFrame sunonto:FrameChapter05,
+        sunonto:FrameChapter06 .
+
+sunonto:CalixtoBandera a owl:NamedIndividual ;
+    sunonto:appearsInFrame sunonto:FrameChapter09,
+        sunonto:FrameChapter10 .
+
+sunonto:Chapter02 a fabio:BookChapter,
+        owl:NamedIndividual ;
+    sunonto:contains sunonto:FrameChapter02,
+        sunonto:Incipit02 ;
+    sunonto:hasNext sunonto:Chapter03 .
+
+sunonto:Chapter03 a fabio:BookChapter,
+        owl:NamedIndividual ;
+    sunonto:contains sunonto:FrameChapter03,
+        sunonto:Incipit03 ;
+    sunonto:hasNext sunonto:Chapter04 .
+
+sunonto:Chapter04 a fabio:BookChapter,
+        owl:NamedIndividual ;
+    sunonto:contains sunonto:FrameChapter04,
+        sunonto:Incipit04 ;
+    sunonto:hasNext sunonto:Chapter05 .
+
+sunonto:Chapter05 a fabio:BookChapter,
+        owl:NamedIndividual ;
+    sunonto:contains sunonto:FrameChapter05,
+        sunonto:Incipit05 ;
+    sunonto:hasNext sunonto:Chapter06 .
+
+sunonto:Chapter06 a fabio:BookChapter,
+        owl:NamedIndividual ;
+    sunonto:contains sunonto:FrameChapter06,
+        sunonto:Incipit06 ;
+    sunonto:hasNext sunonto:Chapter07 .
+
+sunonto:Chapter07 a fabio:BookChapter,
+        owl:NamedIndividual ;
+    sunonto:contains sunonto:FrameChapter07,
+        sunonto:Incipit07 ;
+    sunonto:hasNext sunonto:Chapter08 .
+
+sunonto:Chapter08 a fabio:BookChapter,
+        owl:NamedIndividual ;
+    sunonto:contains sunonto:FrameChapter08,
+        sunonto:Incipit08 ;
+    sunonto:hasNext sunonto:Chapter09 .
+
+sunonto:Chapter09 a fabio:BookChapter,
+        owl:NamedIndividual ;
+    sunonto:contains sunonto:FrameChapter09,
+        sunonto:Incipit09 ;
+    sunonto:hasNext sunonto:Chapter10 .
+
+sunonto:Chapter10 a fabio:BookChapter,
+        owl:NamedIndividual ;
+    sunonto:contains sunonto:FrameChapter10,
+        sunonto:Incipit10 ;
+    sunonto:hasNext sunonto:Chapter11 .
+
+sunonto:Chapter11 a fabio:BookChapter,
+        owl:NamedIndividual ;
+    sunonto:contains sunonto:FrameChapter11 ;
+    sunonto:hasNext sunonto:Chapter12 .
+
+sunonto:Chapter12 a fabio:BookChapter,
+        owl:NamedIndividual ;
+    sunonto:contains sunonto:FrameChapter12 .
+
+sunonto:ChessWIll a sunonto:WIll,
+        owl:NamedIndividual ;
+    crm:P190_has_symbolic_content "A me piacciono i libri in cui tutti i misteri e le angosce passano attraverso una mente esatta e fredda e senza ombre come quella d'un giocatore di scacchi" .
+
+sunonto:Cimbro a crm:E56_Language,
+        owl:NamedIndividual ;
+    sunonto:isFictional false .
+
+sunonto:Cimmerio a crm:E56_Language,
+        crm:ExtinctLanguage,
+        owl:NamedIndividual ;
+    sunonto:isFictional false .
+
+sunonto:CommissarioGorin01 a crm:E39_Actor,
+        owl:NamedIndividual ;
+    sunonto:appearsInIncipit sunonto:Incipit01 ;
+    sunonto:hasRole sunonto:AssistantRole .
+
+sunonto:ConcreteWill a sunonto:WIll,
+        owl:NamedIndividual ;
+    crm:P190_has_symbolic_content "Preferisco i romanzi che mi fanno entrare subito in un mondo dove ogni cosa è precisa, concreta, ben specificata" .
+
+sunonto:CostaScoscesa a sunonto:IncipitTitle,
+        owl:NamedIndividual ;
+    crm:P190_has_symbolic_content "Sporgendosi dalla costa scoscesa" .
+
+sunonto:DeMagiaNaturali a dcterms:BibliographicResource,
+        owl:NamedIndividual .
+
+sunonto:DelittoECastigo a dcterms:BibliographicResource,
+        owl:NamedIndividual .
+
+sunonto:DiscomfortWIll a sunonto:WIll,
+        owl:NamedIndividual ;
+    crm:P190_has_symbolic_content "I romanzi che preferisco sono quelli che comunicano un senso di disagio fin dalla prima pagina" .
+
+sunonto:DonAnastasioZamora01 a crm:E39_Actor,
+        owl:NamedIndividual ;
+    sunonto:appearsInIncipit sunonto:Incipit09 .
+
+sunonto:DonaJazmina01 a crm:E39_Actor,
+        owl:NamedIndividual ;
+    sunonto:appearsInIncipit sunonto:Incipit09 ;
+    sunonto:hasRole sunonto:AntagonistRole .
+
+sunonto:Dostoevskij a owl:NamedIndividual .
+
+sunonto:DottorMarne01 a crm:E39_Actor,
+        owl:NamedIndividual ;
+    sunonto:appearsInIncipit sunonto:Incipit01 .
+
+sunonto:Elfrida01 a crm:E39_Actor,
+        owl:NamedIndividual ;
+    sunonto:appearsInIncipit sunonto:Incipit07 .
+
+sunonto:EndWill a sunonto:WIll,
+        owl:NamedIndividual ;
+    crm:P190_has_symbolic_content "Il libro che cerco è quello che dà il senso del mondo dopo la fine del mondo, il senso che il mondo è la fine di tutto ciò che c'è al mondo, che la sola cosa che ci sia al mondo è la fine del mondo" .
+
+sunonto:ExSignoraMarne a crm:E39_Actor,
+        owl:NamedIndividual ;
+    sunonto:appearsInIncipit sunonto:Incipit01 ;
+    sunonto:hasRole sunonto:ObjectOfWillRole ;
+    sunonto:resembles sunonto:Lettrice .
+
+sunonto:FaustinoHigueras01 a crm:E39_Actor,
+        owl:NamedIndividual ;
+    sunonto:appearsInIncipit sunonto:Incipit09 .
+
+sunonto:FictionalAuthor a owl:Class ;
+    rdfs:subClassOf sunonto:Author .
+
+sunonto:FoglieIlluminate a sunonto:IncipitTitle,
+        owl:NamedIndividual ;
+    crm:P190_has_symbolic_content "Sul tappeto di foglie illuminate dalla luna" .
+
+sunonto:FossaVuota a sunonto:IncipitTitle,
+        owl:NamedIndividual ;
+    crm:P190_has_symbolic_content "Intorno a una fossa vuota" .
+
+sunonto:Francese a crm:E56_Language,
+        owl:NamedIndividual ;
+    sunonto:isFictional false .
+
+sunonto:Franziska01 a crm:E39_Actor,
+        owl:NamedIndividual ;
+    sunonto:appearsInIncipit sunonto:Incipit10 ;
+    sunonto:hasRole sunonto:ObjectOfWillRole .
+
+sunonto:Giapponese a crm:E56_Language,
+        owl:NamedIndividual ;
+    sunonto:isFictional false .
+
+sunonto:GiovanniBattistadellaPorta a owl:NamedIndividual .
+
+sunonto:IlVentoELaVertigine a sunonto:IncipitTitle,
+        owl:NamedIndividual ;
+    crm:P190_has_symbolic_content "Senza temere il vento e la vertigine" .
+
+sunonto:Imitation a sunonto:TextualActivity,
+        owl:NamedIndividual .
+
+sunonto:ImplicitProtagonist a crm:E39_Actor,
+        owl:NamedIndividual ;
+    sunonto:appearsInIncipit sunonto:Incipit01,
+        sunonto:Incipit02,
+        sunonto:Incipit03,
+        sunonto:Incipit06,
+        sunonto:Incipit07,
+        sunonto:Incipit08,
+        sunonto:Incipit10 ;
+    sunonto:hasRole sunonto:ProtagonistRole ;
+    sunonto:isUnknown true .
+
+sunonto:Ircanico a crm:E56_Language,
+        owl:NamedIndividual ;
+    sunonto:isFictional true .
+
+sunonto:IrinaPiperin01 a crm:E39_Actor,
+        owl:NamedIndividual ;
+    sunonto:appearsInIncipit sunonto:Incipit04 ;
+    sunonto:hasRole sunonto:ObjectOfWillRole .
+
+sunonto:ItaloCalvinoIntradiegetic a owl:NamedIndividual .
+
+sunonto:Jacinta01 a crm:E39_Actor,
+        owl:NamedIndividual ;
+    sunonto:appearsInIncipit sunonto:Incipit10 ;
+    sunonto:hasRole sunonto:ObjectOfWillRole .
+
+sunonto:Jojo01 a crm:E39_Actor,
+        owl:NamedIndividual ;
+    sunonto:appearsInIncipit sunonto:Incipit05 ;
+    sunonto:hasRole sunonto:AntagonistRole .
+
+sunonto:Kauderer01 a crm:E39_Actor,
+        owl:NamedIndividual ;
+    sunonto:appearsInIncipit sunonto:Incipit02 ;
+    sunonto:hasRole sunonto:CoprotagonistRole .
+
+sunonto:Kauderer02 a crm:E39_Actor,
+        owl:NamedIndividual ;
+    sunonto:appearsInIncipit sunonto:Incipit03 ;
+    sunonto:hasRole sunonto:CoprotagonistRole .
+
+sunonto:LeMilleEUnaNotte a dcterms:BibliographicResource,
+        owl:NamedIndividual .
+
+sunonto:LeMilleEUnaNotteAuthor a owl:NamedIndividual ;
+    sunonto:isUnknown true .
+
+sunonto:LineeCheSAllacciano a sunonto:IncipitTitle,
+        owl:NamedIndividual ;
+    crm:P190_has_symbolic_content "In una rete di linee che s'allacciano" .
+
+sunonto:LineeCheSIntrecciano a sunonto:IncipitTitle,
+        owl:NamedIndividual ;
+    crm:P190_has_symbolic_content "In una rete di linee che s'intrecciano" .
+
+sunonto:Lorna01 a crm:E39_Actor,
+        owl:NamedIndividual ;
+    sunonto:appearsInIncipit sunonto:Incipit06 ;
+    sunonto:hasRole sunonto:ObjectOfWillRole .
+
+sunonto:Lorna02 a crm:E39_Actor,
+        owl:NamedIndividual ;
+    sunonto:appearsInIncipit sunonto:Incipit07 ;
+    sunonto:hasRole sunonto:ObjectOfWillRole .
+
+sunonto:Lotaria a crm:E39_Actor,
+        owl:NamedIndividual ;
+    sunonto:appearsInFrame sunonto:FrameChapter03,
+        sunonto:FrameChapter04,
+        sunonto:FrameChapter05,
+        sunonto:FrameChapter08 .
+
+sunonto:Makiko01 a crm:E39_Actor,
+        owl:NamedIndividual ;
+    sunonto:appearsInIncipit sunonto:Incipit08 ;
+    sunonto:hasRole sunonto:ObjectOfWillRole .
+
+sunonto:MorjotieStubbs01 a crm:E39_Actor,
+        owl:NamedIndividual ;
+    sunonto:appearsInIncipit sunonto:Incipit06 ;
+    sunonto:hasRole sunonto:CoprotagonistRole .
+
+sunonto:Nacho01 a crm:E39_Actor,
+        owl:NamedIndividual ;
+    sunonto:appearsInIncipit sunonto:Incipit04 ;
+    sunonto:hasRole sunonto:ProtagonistRole .
+
+sunonto:NotteDInverno a sunonto:IncipitTitle,
+        owl:NamedIndividual ;
+    crm:P190_has_symbolic_content "Se una notte d'inverno un viaggiatore" .
+
+sunonto:OmbraSAddensa a sunonto:IncipitTitle,
+        owl:NamedIndividual ;
+    crm:P190_has_symbolic_content "Guarda in basso dove l'ombra s'addensa" .
+
+sunonto:OtherActivity a owl:Class ;
+    rdfs:subClassOf sunonto:NovelActivity .
+
+sunonto:PlantWill a sunonto:WIll,
+        owl:NamedIndividual ;
+    crm:P190_has_symbolic_content "Il romanzo che più vorrei leggere in questo momento dovrebbe avere come forza motrice solo la voglia di raccontare, d'accumulare storie su storie, senza petendere d'importi una visione del mondo, ma solo di farti assistere alla propria crescita, come una pianta, un aggrovigliarsi come di rami e di foglie" .
+
+sunonto:Polacco a crm:E56_Language,
+        owl:NamedIndividual ;
+    sunonto:isFictional false .
+
+sunonto:Postfazione a sunonto:Afterword,
+        owl:NamedIndividual ;
+    sunonto:feeds sunonto:ExtraDiegeticLevel .
+
+sunonto:ProfessorKawasaki01 a crm:E39_Actor,
+        owl:NamedIndividual ;
+    sunonto:appearsInIncipit sunonto:Incipit08 .
+
+sunonto:RealPlace a owl:Class ;
+    rdfs:subClassOf crm:E53_Place ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( crm:E53_Place [ a owl:Restriction ;
+                        owl:hasValue false ;
+                        owl:onProperty sunonto:isFictional ] ) ] .
+
+sunonto:RomanzoAngoscia a sunonto:Genre,
+        owl:NamedIndividual ;
+    crm:P190_has_symbolic_content "Il romanzo dell'angoscia" .
+
+sunonto:RomanzoApocalittico a sunonto:Genre,
+        owl:NamedIndividual ;
+    crm:P190_has_symbolic_content "Il romanzo apocalittico" .
+
+sunonto:RomanzoCimbrico a owl:Class ;
+    rdfs:subClassOf sunonto:Influence .
+
+sunonto:RomanzoCimmerico a owl:Class ;
+    rdfs:subClassOf sunonto:Influence .
+
+sunonto:RomanzoCorposo a sunonto:Genre,
+        owl:NamedIndividual ;
+    crm:P190_has_symbolic_content "Il romanzo dell'esperienza corposa" .
+
+sunonto:RomanzoCritico a sunonto:Genre,
+        owl:NamedIndividual ;
+    crm:P190_has_symbolic_content "Il romanzo critico-brutale" .
+
+sunonto:RomanzoFrancese a owl:Class ;
+    rdfs:subClassOf sunonto:Influence .
+
+sunonto:RomanzoGiapponese a owl:Class ;
+    rdfs:subClassOf sunonto:Influence .
+
+sunonto:RomanzoIrcanico a owl:Class ;
+    rdfs:subClassOf sunonto:Influence .
+
+sunonto:RomanzoLogico a sunonto:Genre,
+        owl:NamedIndividual ;
+    crm:P190_has_symbolic_content "Il romanzo logico-geometrico" .
+
+sunonto:RomanzoNebbia a sunonto:Genre,
+        owl:NamedIndividual ;
+    crm:P190_has_symbolic_content "Il romanzo della nebbia" .
+
+sunonto:RomanzoPerversione a sunonto:Genre,
+        owl:NamedIndividual ;
+    crm:P190_has_symbolic_content "Il romanzo della perversione" .
+
+sunonto:RomanzoPolacco a owl:Class ;
+    rdfs:subClassOf sunonto:Influence .
+
+sunonto:RomanzoPolitico a sunonto:Genre,
+        owl:NamedIndividual ;
+    crm:P190_has_symbolic_content "Il romanzo politico-esistenziale" .
+
+sunonto:RomanzoSimbolico a sunonto:Genre,
+        owl:NamedIndividual ;
+    crm:P190_has_symbolic_content "Il romanzo simbolico interpretativo" .
+
+sunonto:RomanzoTellurico a sunonto:Genre,
+        owl:NamedIndividual ;
+    crm:P190_has_symbolic_content "Il romanzo tellurico-primordiale" .
+
+sunonto:RuediLoSvizzero01 a crm:E39_Actor,
+        owl:NamedIndividual ;
+    sunonto:appearsInIncipit sunonto:Incipit05 ;
+    sunonto:hasRole sunonto:ProtagonistRole .
+
+sunonto:SeUnaNotteDInvernoUnViaggiatoreOscarMondadori a lrmoo:F3_Manifestation,
+        owl:NamedIndividual ;
+    lrmoo:R4_embodies sunonto:SeUnaNotteDInvernoLibro .
+
+sunonto:Sibylle01 a crm:E39_Actor,
+        owl:NamedIndividual ;
+    sunonto:appearsInIncipit sunonto:Incipit05 .
+
+sunonto:SignorOkeda01 a crm:E39_Actor,
+        owl:NamedIndividual ;
+    sunonto:appearsInIncipit sunonto:Incipit08 ;
+    sunonto:hasRole sunonto:CoprotagonistRole .
+
+sunonto:SignoraMiyagi01 a crm:E39_Actor,
+        owl:NamedIndividual ;
+    sunonto:appearsInIncipit sunonto:Incipit08 ;
+    sunonto:hasRole sunonto:ObjectOfWillRole .
+
+sunonto:SilasJournal a sunonto:OtherFragments,
+        owl:NamedIndividual ;
+    sunonto:appearsInFrame sunonto:FrameChapter08 .
+
+sunonto:StoriaLaggiù a sunonto:IncipitTitle,
+        owl:NamedIndividual ;
+    crm:P190_has_symbolic_content "Quale storia laggiù attende alla fine?" .
+
+sunonto:TakakumiIkoka a owl:NamedIndividual ;
+    sunonto:appearsInFrame sunonto:FrameChapter08,
+        sunonto:FrameChapter09 .
+
+sunonto:TazioBazakbal a owl:NamedIndividual ;
+    sunonto:appearsInFrame sunonto:FrameChapter02,
+        sunonto:FrameChapter05 .
+
+sunonto:TransparencyWill a sunonto:WIll,
+        owl:NamedIndividual ;
+    crm:P190_has_symbolic_content "I romanzi che m'attirano di più sono quelli che creano un'illusione di trasparenza intorno a un nodo di rapporti umani che è quanto di più oscuro, crudele e perverso" .
+
+sunonto:TreatiseCreation a lrmoo:F28_Expression_Creation,
+        owl:NamedIndividual ;
+    lrmoo:R17_created sunonto:ATreatiseOnNewPhilosophicalInstruments .
+
+sunonto:UkkoAhti a owl:NamedIndividual ;
+    sunonto:appearsInFrame sunonto:FrameChapter04,
+        sunonto:FrameChapter05 .
+
+sunonto:UndefinedWill a sunonto:WIll,
+        owl:NamedIndividual ;
+    crm:P190_has_symbolic_content "Il libro che ora vorrei leggere è un romanzo in cui si senta la storia che arriva, come un tuono ancora confuso, la storia quella storica insieme al destino delle persone, un romanzo che dia il senso di stare vivendo uno sconvolgimento che ancora non ha un nome, non ha preso forma" .
+
+sunonto:Valeriano01 a crm:E39_Actor,
+        owl:NamedIndividual ;
+    sunonto:appearsInIncipit sunonto:Incipit04 ;
+    sunonto:hasRole sunonto:CoprotagonistRole .
+
+sunonto:VladaTatarescu01 a crm:E39_Actor,
+        owl:NamedIndividual ;
+    sunonto:appearsInIncipit sunonto:Incipit05 ;
+    sunonto:hasRole sunonto:AntagonistRole .
+
+sunonto:VortsViljandi a owl:NamedIndividual ;
+    sunonto:appearsInFrame sunonto:FrameChapter04 .
+
+sunonto:Zwida01 a crm:E39_Actor,
+        owl:NamedIndividual ;
+    sunonto:appearsInIncipit sunonto:Incipit02 ;
+    sunonto:hasRole sunonto:ObjectOfWillRole ;
+    sunonto:resembles sunonto:Lettrice .
+
+sunonto:Zwida02 a crm:E39_Actor,
+        owl:NamedIndividual ;
+    sunonto:appearsInIncipit sunonto:Incipit03 ;
+    sunonto:hasRole sunonto:ObjectOfWillRole ;
+    sunonto:resembles sunonto:Lettrice .
+
+sunonto:expresses a owl:ObjectProperty ;
+    rdfs:domain sunonto:Willing ;
+    rdfs:range sunonto:WIll .
+
+sunonto:hasAlternate a owl:ObjectProperty,
+        owl:SymmetricProperty,
+        owl:TransitiveProperty ;
+    rdfs:domain owl:Thing ;
+    rdfs:range owl:Thing .
+
+sunonto:hasGenre a owl:ObjectProperty ;
+    rdfs:domain sunonto:Incipit ;
+    rdfs:range sunonto:Genre ;
+    owl:inverseOf sunonto:isGenreOf .
+
+sunonto:hasPrevious a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:domain fabio:BookChapter ;
+    rdfs:range fabio:BookChapter .
+
+sunonto:instruct a owl:ObjectProperty ;
+    rdfs:domain sunonto:WIll ;
+    rdfs:range sunonto:Genre .
+
+sunonto:isFed a owl:ObjectProperty ;
+    rdfs:domain sunonto:NarrativeLevel ;
+    rdfs:range owl:Thing .
+
+sunonto:isGenreOf a owl:ObjectProperty ;
+    rdfs:domain sunonto:Genre ;
+    rdfs:range sunonto:Incipit .
+
+sunonto:isUnknown a owl:DatatypeProperty ;
+    rdfs:domain owl:Thing ;
+    rdfs:range xsd:boolean .
+
+lrmoo:R17_created a owl:ObjectProperty ;
+    rdfs:domain lrmoo:F28_Expression_Creation ;
+    rdfs:range lrmoo:F2_Expression ;
+    owl:inverseOf lrmoo:R17i_was_created_by .
+
+crm:P72_has_language a owl:ObjectProperty ;
+    rdfs:domain crm:E90_Symbolic_Object ;
+    rdfs:range crm:E56_Language .
+
+crm:RealLanguage a owl:Class ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( crm:E56_Language [ a owl:Restriction ;
+                        owl:hasValue false ;
+                        owl:onProperty sunonto:isFictional ] ) ] .
+
+:g a ns1:Variable .
+
+:i a ns1:Variable .
+
+:w a ns1:Variable .
+
+sunonto:FrameChapter11 a sunonto:Frame,
+        owl:NamedIndividual ;
+    sunonto:feeds sunonto:DiegeticLevel .
+
+sunonto:FrameChapter12 a sunonto:Frame,
+        owl:NamedIndividual ;
+    sunonto:feeds sunonto:DiegeticLevel .
+
+sunonto:GiovanniRaboni a owl:NamedIndividual .
+
+sunonto:ItaloCalvinoExtradiegetic a owl:NamedIndividual .
+
+sunonto:NovelActivity a owl:Class ;
+    rdfs:subClassOf crm:E7_Activity .
+
+sunonto:OtherFragments a owl:Class ;
+    rdfs:subClassOf sunonto:FictionalExpression .
+
+sunonto:Preface a sunonto:Preface,
+        owl:Class,
+        owl:NamedIndividual ;
+    sunonto:feeds sunonto:ExtraDiegeticLevel ;
+    rdfs:subClassOf sunonto:RealExpression .
+
+sunonto:RomanzoSvizzero a owl:Class ;
+    rdfs:subClassOf sunonto:Influence .
+
+sunonto:SeUnaNotteDInvernoLibro a sunonto:RealExpression,
+        owl:NamedIndividual ;
+    lrmoo:R3i_realises sunonto:SeUnaNotteDInvernoOpera ;
+    lrmoo:R4i_is_embodied_in sunonto:SeUnaNotteDInvernoUnViaggiatoreOscarMondadori .
+
+sunonto:SeUnaNotteDInvernoOpera a lrmoo:F1_Work,
+        owl:NamedIndividual .
+
+sunonto:Svizzero a crm:E56_Language,
+        owl:NamedIndividual ;
+    sunonto:isFictional false .
+
+sunonto:Translation a sunonto:TextualActivity,
+        owl:NamedIndividual .
+
+sunonto:feeds a owl:ObjectProperty ;
+    rdfs:domain owl:Thing ;
+    rdfs:range sunonto:NarrativeLevel ;
+    owl:inverseOf sunonto:isFed .
+
+sunonto:x a ns1:Variable .
+
+sunonto:y a ns1:Variable .
+
+sunonto:z a ns1:Variable .
+
+lrmoo:F27_Work_Creation a owl:Class ;
+    rdfs:subClassOf crm:E65_Creation .
+
+lrmoo:F3_Manifestation a owl:Class .
+
+crm:E35_Title a owl:Class ;
+    rdfs:subClassOf crm:E90_Symbolic_Object .
+
+crm:E65_Creation a owl:Class ;
+    rdfs:subClassOf crm:E7_Activity,
+        sunonto:NovelActivity .
+
+crm:E74_Group a owl:Class ;
+    rdfs:subClassOf crm:E39_Actor .
+
+crm:P14i_performed a owl:ObjectProperty ;
+    rdfs:domain crm:E39_Actor ;
+    rdfs:range crm:E7_Activity .
+
+sunonto:FictionalExpression a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:hasValue sunonto:MetaDiegeticLevel ;
+            owl:onProperty sunonto:feeds ],
+        lrmoo:F2_Expression .
+
+sunonto:SilasFlannery a owl:NamedIndividual ;
+    sunonto:appearsInFrame sunonto:FrameChapter06,
+        sunonto:FrameChapter07,
+        sunonto:FrameChapter08 .
+
+sunonto:appearsInFrame a owl:ObjectProperty ;
+    rdfs:domain owl:Thing ;
+    rdfs:range sunonto:Frame .
+
+sunonto:appearsInIncipit a owl:ObjectProperty ;
+    rdfs:domain owl:Thing ;
+    rdfs:range sunonto:Incipit .
+
+sunonto:resembles a owl:ObjectProperty ;
+    rdfs:domain crm:E39_Actor ;
+    rdfs:range crm:E39_Actor .
+
+crm:E28_Conceptual_Object a owl:Class .
+
+:author a ns1:Variable .
+
+:expression a ns1:Variable .
+
+:z a ns1:Variable .
+
+sunonto:Author a owl:Class ;
+    rdfs:subClassOf crm:E39_Actor .
+
+sunonto:Corinna a crm:E39_Actor,
+        owl:NamedIndividual ;
+    sunonto:appearsInFrame sunonto:FrameChapter09 ;
+    sunonto:resembles sunonto:Lotaria .
+
+sunonto:FictionalPlace a owl:Class ;
+    rdfs:subClassOf crm:E53_Place ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( crm:E53_Place [ a owl:Restriction ;
+                        owl:hasValue true ;
+                        owl:onProperty sunonto:isFictional ] ) ] .
+
+sunonto:FrameChapter01 a sunonto:Frame,
+        owl:NamedIndividual ;
+    sunonto:feeds sunonto:ExtraDiegeticLevel .
+
+sunonto:MetaDiegeticLevel a sunonto:NarrativeLevel,
+        owl:NamedIndividual .
+
+sunonto:appearsIn a owl:ObjectProperty ;
+    rdfs:domain owl:Thing ;
+    rdfs:range sunonto:RealExpression .
+
+sunonto:isContained a owl:ObjectProperty ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( sunonto:Frame sunonto:Incipit ) ] ;
+    rdfs:range fabio:BookChapter .
+
+sunonto:isFictional a owl:DatatypeProperty ;
+    rdfs:domain owl:Thing ;
+    rdfs:range xsd:boolean .
+
+lrmoo:F1_Work a owl:Class .
+
+dcterms:BibliographicResource a owl:Class ;
+    rdfs:subClassOf sunonto:RealExpression .
+
+crm:E55_Type a owl:Class ;
+    rdfs:subClassOf crm:E28_Conceptual_Object .
+
+crm:E90_Symbolic_Object a owl:Class ;
+    rdfs:subClassOf crm:E28_Conceptual_Object .
+
+sunonto:ExtraDiegeticLevel a sunonto:NarrativeLevel,
+        owl:NamedIndividual .
+
+sunonto:NarrativeLevel a owl:Class ;
+    rdfs:subClassOf crm:E28_Conceptual_Object ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:oneOf ( sunonto:DiegeticLevel sunonto:ExtraDiegeticLevel sunonto:MetaDiegeticLevel ) ] .
+
+sunonto:RealAuthor a owl:Class ;
+    rdfs:subClassOf sunonto:Author .
+
+sunonto:TextualActivity a owl:Class ;
+    rdfs:subClassOf crm:E55_Type .
+
+crm:E7_Activity a owl:Class .
+
+:expressioncreation a ns1:Variable .
+
+:y a ns1:Variable .
+
+sunonto:AntagonistRole a sunonto:NovelRole,
+        owl:NamedIndividual .
+
+sunonto:NovelRole a owl:Class ;
+    rdfs:subClassOf crm:E28_Conceptual_Object .
+
+:x a ns1:Variable .
+
+sunonto:AssistantRole a sunonto:NovelRole,
+        owl:NamedIndividual .
+
+sunonto:FrameChapter02 a sunonto:Frame,
+        owl:NamedIndividual ;
+    sunonto:feeds sunonto:DiegeticLevel .
+
+sunonto:FrameChapter10 a sunonto:Frame,
+        owl:NamedIndividual ;
+    sunonto:feeds sunonto:DiegeticLevel .
+
+sunonto:Incipit02 a sunonto:Incipit,
+        sunonto:RomanzoPolacco,
+        owl:NamedIndividual ;
+    crm:P102_has_title sunonto:AbitatoMalbork ;
+    crm:P72_has_language sunonto:Polacco ;
+    sunonto:hasGenre sunonto:RomanzoCorposo .
+
+sunonto:Incipit07 a sunonto:Incipit,
+        sunonto:RomanzoSvizzero,
+        owl:NamedIndividual ;
+    lrmoo:R76_is_derivative_of sunonto:Incipit06 ;
+    crm:P102_has_title sunonto:LineeCheSIntrecciano ;
+    crm:P72_has_language sunonto:Svizzero ;
+    sunonto:hasGenre sunonto:RomanzoLogico .
+
+sunonto:ProtagonistRole a sunonto:NovelRole,
+        owl:NamedIndividual .
+
+sunonto:FrameChapter03 a sunonto:Frame,
+        owl:NamedIndividual ;
+    sunonto:feeds sunonto:DiegeticLevel .
+
+sunonto:Incipit01 a sunonto:Incipit,
+        owl:NamedIndividual ;
+    crm:P102_has_title sunonto:NotteDInverno ;
+    sunonto:hasGenre sunonto:RomanzoNebbia .
+
+sunonto:Incipit04 a sunonto:Incipit,
+        sunonto:RomanzoCimbrico,
+        owl:NamedIndividual ;
+    lrmoo:R76_is_derivative_of sunonto:Incipit05 ;
+    crm:P102_has_title sunonto:IlVentoELaVertigine ;
+    crm:P72_has_language sunonto:Cimbro ;
+    sunonto:hasGenre sunonto:RomanzoPolitico .
+
+sunonto:Incipit10 a sunonto:Incipit,
+        owl:NamedIndividual ;
+    lrmoo:R76_is_derivative_of sunonto:Incipit09 ;
+    crm:P102_has_title sunonto:StoriaLaggiù ;
+    sunonto:hasGenre sunonto:RomanzoApocalittico .
+
+sunonto:Influence a owl:Class ;
+    rdfs:subClassOf crm:E90_Symbolic_Object .
+
+sunonto:RealExpression a owl:Class ;
+    rdfs:subClassOf lrmoo:F2_Expression .
+
+sunonto:CoprotagonistRole a sunonto:NovelRole,
+        owl:NamedIndividual .
+
+sunonto:DiegeticLevel a sunonto:NarrativeLevel,
+        owl:NamedIndividual .
+
+sunonto:FrameChapter04 a sunonto:Frame,
+        owl:NamedIndividual ;
+    sunonto:feeds sunonto:DiegeticLevel .
+
+sunonto:FrameChapter08 a sunonto:Frame,
+        owl:NamedIndividual ;
+    sunonto:feeds sunonto:MetaDiegeticLevel .
+
+sunonto:Incipit08 a sunonto:Incipit,
+        sunonto:RomanzoGiapponese,
+        owl:NamedIndividual ;
+    lrmoo:R76_is_derivative_of sunonto:Incipit07 ;
+    crm:P102_has_title sunonto:FoglieIlluminate ;
+    crm:P72_has_language sunonto:Giapponese ;
+    sunonto:hasGenre sunonto:RomanzoPerversione .
+
+sunonto:Incipit09 a sunonto:Incipit,
+        sunonto:RomanzoIrcanico,
+        owl:NamedIndividual ;
+    lrmoo:R76_is_derivative_of sunonto:Incipit08 ;
+    crm:P102_has_title sunonto:FossaVuota ;
+    crm:P72_has_language sunonto:Ircanico ;
+    sunonto:hasGenre sunonto:RomanzoTellurico .
+
+sunonto:IncipitCharacter a owl:Class ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( crm:E39_Actor [ a owl:Restriction ;
+                        owl:onProperty sunonto:appearsInIncipit ;
+                        owl:someValuesFrom sunonto:Incipit ] ) ] .
+
+sunonto:WIll a owl:Class ;
+    rdfs:subClassOf crm:E55_Type .
+
+sunonto:Willing a owl:Class ;
+    rdfs:subClassOf sunonto:OtherActivity .
+
+crm:E56_Language a owl:Class ;
+    rdfs:subClassOf crm:E55_Type .
+
+sunonto:FrameChapter07 a sunonto:Frame,
+        owl:NamedIndividual ;
+    sunonto:feeds sunonto:ExtraDiegeticLevel .
+
+sunonto:FrameChapter09 a sunonto:Frame,
+        owl:NamedIndividual ;
+    sunonto:feeds sunonto:DiegeticLevel .
+
+sunonto:FrameCharacter a owl:Class ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( crm:E39_Actor [ a owl:Restriction ;
+                        owl:onProperty sunonto:appearsInFrame ;
+                        owl:someValuesFrom sunonto:Frame ] ) ] .
+
+sunonto:Incipit03 a sunonto:Incipit,
+        sunonto:RomanzoCimmerico,
+        owl:NamedIndividual ;
+    crm:P102_has_title sunonto:CostaScoscesa ;
+    crm:P72_has_language sunonto:Cimmerio ;
+    sunonto:hasGenre sunonto:RomanzoSimbolico .
+
+sunonto:IncipitTitle a owl:Class ;
+    rdfs:subClassOf crm:E35_Title .
+
+sunonto:hasRole a owl:ObjectProperty ;
+    rdfs:domain crm:E39_Actor ;
+    rdfs:range sunonto:NovelRole .
+
+sunonto:FrameChapter05 a sunonto:Frame,
+        owl:NamedIndividual ;
+    sunonto:feeds sunonto:DiegeticLevel .
+
+sunonto:Incipit06 a sunonto:Incipit,
+        sunonto:RomanzoSvizzero,
+        owl:NamedIndividual ;
+    lrmoo:R76_is_derivative_of sunonto:Incipit05 ;
+    crm:P102_has_title sunonto:LineeCheSAllacciano ;
+    crm:P72_has_language sunonto:Svizzero ;
+    sunonto:hasGenre sunonto:RomanzoAngoscia .
+
+sunonto:Lettrice a crm:E39_Actor,
+        owl:NamedIndividual ;
+    sunonto:appearsInFrame sunonto:FrameChapter02,
+        sunonto:FrameChapter03,
+        sunonto:FrameChapter04,
+        sunonto:FrameChapter05,
+        sunonto:FrameChapter07,
+        sunonto:FrameChapter08,
+        sunonto:FrameChapter10 ;
+    sunonto:hasRole sunonto:CoprotagonistRole .
+
+sunonto:FrameChapter06 a sunonto:Frame,
+        owl:NamedIndividual .
+
+sunonto:Genre a owl:Class ;
+    rdfs:subClassOf crm:E90_Symbolic_Object .
+
+sunonto:ObjectOfWillRole a sunonto:NovelRole,
+        owl:NamedIndividual .
+
+sunonto:Incipit05 a sunonto:Incipit,
+        sunonto:RomanzoFrancese,
+        owl:NamedIndividual ;
+    lrmoo:R76_is_derivative_of sunonto:Incipit02 ;
+    crm:P102_has_title sunonto:OmbraSAddensa ;
+    crm:P72_has_language sunonto:Francese ;
+    sunonto:hasGenre sunonto:RomanzoCritico .
+
+lrmoo:F2_Expression a owl:Class .
+
+sunonto:Frame a owl:Class ;
+    rdfs:subClassOf sunonto:RealExpression .
+
+sunonto:Incipit a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:hasValue sunonto:MetaDiegeticLevel ;
+            owl:onProperty sunonto:feeds ],
+        sunonto:FictionalExpression .
+
+fabio:BookChapter a owl:Class ;
+    rdfs:subClassOf sunonto:RealExpression .
+
+lrmoo:F28_Expression_Creation a owl:Class ;
+    rdfs:subClassOf crm:E65_Creation .
+
+crm:E53_Place a owl:Class .
+
+crm:E39_Actor a owl:Class .
+
+[] a ns1:Imp ;
+    rdfs:label "fictionalAuthor_rule" ;
+    ns2:isRuleEnabled true ;
+    rdfs:comment "" ;
+    ns1:body [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 :author ;
+                    ns1:argument2 :expressioncreation ;
+                    ns1:propertyPredicate crm:P14i_performed ] ;
+            rdf:rest [ a ns1:AtomList ;
+                    rdf:first [ a ns1:ClassAtom ;
+                            ns1:argument1 :expressioncreation ;
+                            ns1:classPredicate lrmoo:F28_Expression_Creation ] ;
+                    rdf:rest [ a ns1:AtomList ;
+                            rdf:first [ a ns1:IndividualPropertyAtom ;
+                                    ns1:argument1 :expressioncreation ;
+                                    ns1:argument2 :expression ;
+                                    ns1:propertyPredicate lrmoo:R17_created ] ;
+                            rdf:rest [ a ns1:AtomList ;
+                                    rdf:first [ a ns1:ClassAtom ;
+                                            ns1:argument1 :expression ;
+                                            ns1:classPredicate sunonto:FictionalExpression ] ;
+                                    rdf:rest () ] ] ] ] ;
+    ns1:head [ a ns1:AtomList ;
+            rdf:first [ a ns1:ClassAtom ;
+                    ns1:argument1 :author ;
+                    ns1:classPredicate sunonto:FictionalAuthor ] ;
+            rdf:rest () ] .
+
+[] a ns1:Imp ;
+    rdfs:label "realAuthor_rule" ;
+    ns2:isRuleEnabled true ;
+    rdfs:comment "" ;
+    ns1:body [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 :author ;
+                    ns1:argument2 :expressioncreation ;
+                    ns1:propertyPredicate crm:P14i_performed ] ;
+            rdf:rest [ a ns1:AtomList ;
+                    rdf:first [ a ns1:ClassAtom ;
+                            ns1:argument1 :expressioncreation ;
+                            ns1:classPredicate lrmoo:F28_Expression_Creation ] ;
+                    rdf:rest [ a ns1:AtomList ;
+                            rdf:first [ a ns1:IndividualPropertyAtom ;
+                                    ns1:argument1 :expressioncreation ;
+                                    ns1:argument2 :expression ;
+                                    ns1:propertyPredicate lrmoo:R17_created ] ;
+                            rdf:rest [ a ns1:AtomList ;
+                                    rdf:first [ a ns1:ClassAtom ;
+                                            ns1:argument1 :expression ;
+                                            ns1:classPredicate sunonto:RealExpression ] ;
+                                    rdf:rest () ] ] ] ] ;
+    ns1:head [ a ns1:AtomList ;
+            rdf:first [ a ns1:ClassAtom ;
+                    ns1:argument1 :author ;
+                    ns1:classPredicate sunonto:RealAuthor ] ;
+            rdf:rest () ] .
+
+[] a ns1:Imp ;
+    rdfs:label "will2genre" ;
+    ns2:isRuleEnabled true ;
+    rdfs:comment "" ;
+    ns1:body [ a ns1:AtomList ;
+            rdf:first [ a ns1:ClassAtom ;
+                    ns1:argument1 :x ;
+                    ns1:classPredicate sunonto:Willing ] ;
+            rdf:rest [ a ns1:AtomList ;
+                    rdf:first [ a ns1:IndividualPropertyAtom ;
+                            ns1:argument1 :x ;
+                            ns1:argument2 :w ;
+                            ns1:propertyPredicate sunonto:expresses ] ;
+                    rdf:rest [ a ns1:AtomList ;
+                            rdf:first [ a ns1:IndividualPropertyAtom ;
+                                    ns1:argument1 :i ;
+                                    ns1:argument2 :y ;
+                                    ns1:propertyPredicate sunonto:isContained ] ;
+                            rdf:rest [ a ns1:AtomList ;
+                                    rdf:first [ a ns1:IndividualPropertyAtom ;
+                                            ns1:argument1 :x ;
+                                            ns1:argument2 :y ;
+                                            ns1:propertyPredicate sunonto:appearsIn ] ;
+                                    rdf:rest [ a ns1:AtomList ;
+                                            rdf:first [ a ns1:IndividualPropertyAtom ;
+                                                    ns1:argument1 :i ;
+                                                    ns1:argument2 :g ;
+                                                    ns1:propertyPredicate sunonto:hasGenre ] ;
+                                            rdf:rest () ] ] ] ] ] ;
+    ns1:head [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 :w ;
+                    ns1:argument2 :g ;
+                    ns1:propertyPredicate sunonto:instruct ] ;
+            rdf:rest () ] .
+
+[] a ns1:Imp ;
+    rdfs:label "containedframe_rule" ;
+    ns2:isRuleEnabled true ;
+    rdfs:comment "" ;
+    ns1:body [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 :x ;
+                    ns1:argument2 :y ;
+                    ns1:propertyPredicate sunonto:appearsInFrame ] ;
+            rdf:rest [ a ns1:AtomList ;
+                    rdf:first [ a ns1:IndividualPropertyAtom ;
+                            ns1:argument1 :y ;
+                            ns1:argument2 :z ;
+                            ns1:propertyPredicate sunonto:isContained ] ;
+                    rdf:rest () ] ] ;
+    ns1:head [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 :x ;
+                    ns1:argument2 :z ;
+                    ns1:propertyPredicate sunonto:appearsIn ] ;
+            rdf:rest () ] .
+
+[] a ns1:Imp ;
+    rdfs:label "containedincipit_rule" ;
+    ns2:isRuleEnabled true ;
+    rdfs:comment "" ;
+    ns1:body [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 sunonto:x ;
+                    ns1:argument2 sunonto:y ;
+                    ns1:propertyPredicate sunonto:appearsInIncipit ] ;
+            rdf:rest [ a ns1:AtomList ;
+                    rdf:first [ a ns1:IndividualPropertyAtom ;
+                            ns1:argument1 sunonto:y ;
+                            ns1:argument2 sunonto:z ;
+                            ns1:propertyPredicate sunonto:isContained ] ;
+                    rdf:rest () ] ] ;
+    ns1:head [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 sunonto:x ;
+                    ns1:argument2 sunonto:z ;
+                    ns1:propertyPredicate sunonto:appearsIn ] ;
+            rdf:rest () ] .
+
+[] a ns1:Imp ;
+    rdfs:label "alternate2resembles_rule" ;
+    ns2:isRuleEnabled true ;
+    rdfs:comment "" ;
+    ns1:body [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 :x ;
+                    ns1:argument2 :y ;
+                    ns1:propertyPredicate sunonto:hasAlternate ] ;
+            rdf:rest [ a ns1:AtomList ;
+                    rdf:first [ a ns1:IndividualPropertyAtom ;
+                            ns1:argument1 :x ;
+                            ns1:argument2 :z ;
+                            ns1:propertyPredicate sunonto:resembles ] ;
+                    rdf:rest () ] ] ;
+    ns1:head [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 :y ;
+                    ns1:argument2 :z ;
+                    ns1:propertyPredicate sunonto:resembles ] ;
+            rdf:rest () ] .
+

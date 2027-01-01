@@ -1,0 +1,2809 @@
+@prefix : <http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8#> .
+@prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix fabio: <http://purl.org/spar/fabio/> .
+@prefix lrmoo: <http://iflastandards.info/ns/lrm/lrmoo/> .
+@prefix sunonto: <http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/> .
+@base <http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8#> .
+
+<http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8> rdf:type owl:Ontology .
+
+#################################################################
+#    Annotation properties
+#################################################################
+
+###  http://swrl.stanford.edu/ontologies/3.3/swrla.owl#isRuleEnabled
+<http://swrl.stanford.edu/ontologies/3.3/swrla.owl#isRuleEnabled> rdf:type owl:AnnotationProperty .
+
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  http://iflastandards.info/ns/lrm/lrmoo/R16_created
+lrmoo:R16_created rdf:type owl:ObjectProperty ;
+                  owl:inverseOf lrmoo:R16i_was_created_by ;
+                  rdfs:domain lrmoo:F27_Work_Creation ;
+                  rdfs:range lrmoo:F1_Work .
+
+
+###  http://iflastandards.info/ns/lrm/lrmoo/R16i_was_created_by
+lrmoo:R16i_was_created_by rdf:type owl:ObjectProperty ;
+                          rdfs:domain lrmoo:F1_Work ;
+                          rdfs:range lrmoo:F27_Work_Creation .
+
+
+###  http://iflastandards.info/ns/lrm/lrmoo/R17_created
+lrmoo:R17_created rdf:type owl:ObjectProperty ;
+                  owl:inverseOf lrmoo:R17i_was_created_by ;
+                  rdfs:domain lrmoo:F28_Expression_Creation ;
+                  rdfs:range lrmoo:F2_Expression .
+
+
+###  http://iflastandards.info/ns/lrm/lrmoo/R17i_was_created_by
+lrmoo:R17i_was_created_by rdf:type owl:ObjectProperty ;
+                          rdfs:domain lrmoo:F2_Expression ;
+                          rdfs:range lrmoo:F28_Expression_Creation .
+
+
+###  http://iflastandards.info/ns/lrm/lrmoo/R3_is_realised_in
+lrmoo:R3_is_realised_in rdf:type owl:ObjectProperty ;
+                        owl:inverseOf lrmoo:R3i_realises ;
+                        rdfs:domain lrmoo:F1_Work ;
+                        rdfs:range lrmoo:F2_Expression .
+
+
+###  http://iflastandards.info/ns/lrm/lrmoo/R3i_realises
+lrmoo:R3i_realises rdf:type owl:ObjectProperty ;
+                   rdfs:domain lrmoo:F2_Expression ;
+                   rdfs:range lrmoo:F1_Work .
+
+
+###  http://iflastandards.info/ns/lrm/lrmoo/R4_embodies
+lrmoo:R4_embodies rdf:type owl:ObjectProperty ;
+                  owl:inverseOf lrmoo:R4i_is_embodied_in ;
+                  rdfs:domain lrmoo:F3_Manifestation ;
+                  rdfs:range lrmoo:F2_Expression .
+
+
+###  http://iflastandards.info/ns/lrm/lrmoo/R4i_is_embodied_in
+lrmoo:R4i_is_embodied_in rdf:type owl:ObjectProperty ;
+                         rdfs:domain lrmoo:F2_Expression ;
+                         rdfs:range lrmoo:F3_Manifestation .
+
+
+###  http://iflastandards.info/ns/lrm/lrmoo/R76_is_derivative_of
+lrmoo:R76_is_derivative_of rdf:type owl:ObjectProperty ;
+                           owl:inverseOf lrmoo:R76i_has_derivative ;
+                           rdf:type owl:TransitiveProperty ;
+                           rdfs:domain lrmoo:F2_Expression ;
+                           rdfs:range lrmoo:F2_Expression .
+
+
+###  http://iflastandards.info/ns/lrm/lrmoo/R76i_has_derivative
+lrmoo:R76i_has_derivative rdf:type owl:ObjectProperty ,
+                                   owl:TransitiveProperty ;
+                          rdfs:domain lrmoo:F2_Expression ;
+                          rdfs:range lrmoo:F2_Expression .
+
+
+###  http://www.cidoc-crm.org/cidoc-crm/P102_has_title
+crm:P102_has_title rdf:type owl:ObjectProperty ;
+                   owl:inverseOf crm:P102i_is_title_of ;
+                   rdfs:domain lrmoo:F2_Expression ;
+                   rdfs:range crm:E35_Title .
+
+
+###  http://www.cidoc-crm.org/cidoc-crm/P102i_is_title_of
+crm:P102i_is_title_of rdf:type owl:ObjectProperty ;
+                      rdfs:domain crm:E35_Title ;
+                      rdfs:range lrmoo:F2_Expression .
+
+
+###  http://www.cidoc-crm.org/cidoc-crm/P14_carried_out_by
+crm:P14_carried_out_by rdf:type owl:ObjectProperty ;
+                       owl:inverseOf crm:P14i_performed ;
+                       rdfs:domain crm:E7_Activity ;
+                       rdfs:range crm:E39_Actor .
+
+
+###  http://www.cidoc-crm.org/cidoc-crm/P14i_performed
+crm:P14i_performed rdf:type owl:ObjectProperty ;
+                   rdfs:domain crm:E39_Actor ;
+                   rdfs:range crm:E7_Activity .
+
+
+###  http://www.cidoc-crm.org/cidoc-crm/P32_used_general_technique
+crm:P32_used_general_technique rdf:type owl:ObjectProperty ;
+                               owl:inverseOf crm:P32i_was_technique_of ;
+                               rdfs:domain crm:E7_Activity ;
+                               rdfs:range crm:E55_Type .
+
+
+###  http://www.cidoc-crm.org/cidoc-crm/P32i_was_technique_of
+crm:P32i_was_technique_of rdf:type owl:ObjectProperty ;
+                          rdfs:domain crm:E55_Type ;
+                          rdfs:range crm:E7_Activity .
+
+
+###  http://www.cidoc-crm.org/cidoc-crm/P72_has_language
+crm:P72_has_language rdf:type owl:ObjectProperty ;
+                     rdfs:domain crm:E90_Symbolic_Object ;
+                     rdfs:range crm:E56_Language .
+
+
+###  http://www.cidoc-crm.org/cidoc-crm/hasInfluence
+crm:hasInfluence rdf:type owl:ObjectProperty ;
+                 rdfs:domain sunonto:Incipit ;
+                 rdfs:range sunonto:Influence .
+
+
+###  http://www.cidoc-crm.org/cidoc-crm/hasRealLanguage
+crm:hasRealLanguage rdf:type owl:ObjectProperty ;
+                    rdfs:subPropertyOf crm:P72_has_language ;
+                    rdfs:domain lrmoo:F2_Expression ;
+                    rdfs:range crm:RealLanguage .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/appearsIn
+sunonto:appearsIn rdf:type owl:ObjectProperty ;
+                  rdfs:domain owl:Thing ;
+                  rdfs:range sunonto:RealExpression .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/appearsInFrame
+sunonto:appearsInFrame rdf:type owl:ObjectProperty ;
+                       rdfs:domain owl:Thing ;
+                       rdfs:range sunonto:Frame .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/appearsInIncipit
+sunonto:appearsInIncipit rdf:type owl:ObjectProperty ;
+                         rdfs:domain owl:Thing ;
+                         rdfs:range sunonto:Incipit .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/contains
+sunonto:contains rdf:type owl:ObjectProperty ;
+                 owl:inverseOf sunonto:isContained ;
+                 rdfs:domain fabio:BookChapter ;
+                 rdfs:range [ rdf:type owl:Class ;
+                              owl:unionOf ( sunonto:Frame
+                                            sunonto:Incipit
+                                          )
+                            ] .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/expresses
+sunonto:expresses rdf:type owl:ObjectProperty ;
+                  rdfs:domain sunonto:Willing ;
+                  rdfs:range sunonto:WIll .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/feeds
+sunonto:feeds rdf:type owl:ObjectProperty ;
+              owl:inverseOf sunonto:isFed ;
+              rdfs:domain owl:Thing ;
+              rdfs:range sunonto:NarrativeLevel .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/hasAlternate
+sunonto:hasAlternate rdf:type owl:ObjectProperty ,
+                              owl:SymmetricProperty ,
+                              owl:TransitiveProperty ;
+                     rdfs:domain owl:Thing ;
+                     rdfs:range owl:Thing .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/hasFictionalLanguage
+sunonto:hasFictionalLanguage rdf:type owl:ObjectProperty ;
+                             rdfs:subPropertyOf crm:P72_has_language ;
+                             rdfs:domain lrmoo:F2_Expression ;
+                             rdfs:range crm:FictionalLanguage .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/hasGenre
+sunonto:hasGenre rdf:type owl:ObjectProperty ;
+                 owl:inverseOf sunonto:isGenreOf ;
+                 rdfs:domain sunonto:Incipit ;
+                 rdfs:range sunonto:Genre .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/hasNext
+sunonto:hasNext rdf:type owl:ObjectProperty ;
+                owl:inverseOf sunonto:hasPrevious ;
+                rdf:type owl:FunctionalProperty ;
+                rdfs:domain fabio:BookChapter ;
+                rdfs:range fabio:BookChapter .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/hasPrevious
+sunonto:hasPrevious rdf:type owl:ObjectProperty ,
+                             owl:FunctionalProperty ;
+                    rdfs:domain fabio:BookChapter ;
+                    rdfs:range fabio:BookChapter .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/hasRole
+sunonto:hasRole rdf:type owl:ObjectProperty ;
+                rdfs:domain crm:E39_Actor ;
+                rdfs:range sunonto:NovelRole .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/instruct
+sunonto:instruct rdf:type owl:ObjectProperty ;
+                 rdfs:domain sunonto:WIll ;
+                 rdfs:range sunonto:Genre .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/isContained
+sunonto:isContained rdf:type owl:ObjectProperty ;
+                    rdfs:domain [ rdf:type owl:Class ;
+                                  owl:unionOf ( sunonto:Frame
+                                                sunonto:Incipit
+                                              )
+                                ] ;
+                    rdfs:range fabio:BookChapter .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/isFed
+sunonto:isFed rdf:type owl:ObjectProperty ;
+              rdfs:domain sunonto:NarrativeLevel ;
+              rdfs:range owl:Thing .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/isGenreOf
+sunonto:isGenreOf rdf:type owl:ObjectProperty ;
+                  rdfs:domain sunonto:Genre ;
+                  rdfs:range sunonto:Incipit .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/isResembled
+sunonto:isResembled rdf:type owl:ObjectProperty ;
+                    owl:inverseOf sunonto:resembles ;
+                    rdfs:domain crm:E39_Actor ;
+                    rdfs:range crm:E39_Actor .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/resembles
+sunonto:resembles rdf:type owl:ObjectProperty ;
+                  rdfs:domain crm:E39_Actor ;
+                  rdfs:range crm:E39_Actor .
+
+
+###  http://www.w3.org/2002/07/owl#topObjectProperty
+owl:topObjectProperty rdf:type owl:ObjectProperty ;
+                      rdfs:domain owl:Thing ;
+                      rdfs:range owl:Thing ;
+                      rdfs:comment "The object property that relates every two individuals." ;
+                      rdfs:isDefinedBy owl: ;
+                      rdfs:label "topObjectProperty" .
+
+
+#################################################################
+#    Data properties
+#################################################################
+
+###  http://www.cidoc-crm.org/cidoc-crm/P190_has_symbolic_content
+crm:P190_has_symbolic_content rdf:type owl:DatatypeProperty ;
+                              rdfs:domain crm:E90_Symbolic_Object ;
+                              rdfs:range xsd:string .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/isFictional
+sunonto:isFictional rdf:type owl:DatatypeProperty ;
+                    rdfs:domain owl:Thing ;
+                    rdfs:range xsd:boolean .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/isUnknown
+sunonto:isUnknown rdf:type owl:DatatypeProperty ;
+                  rdfs:domain owl:Thing ;
+                  rdfs:range xsd:boolean .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  http://iflastandards.info/ns/lrm/lrmoo/F1_Work
+lrmoo:F1_Work rdf:type owl:Class .
+
+
+###  http://iflastandards.info/ns/lrm/lrmoo/F27_Work_Creation
+lrmoo:F27_Work_Creation rdf:type owl:Class ;
+                        rdfs:subClassOf crm:E65_Creation .
+
+
+###  http://iflastandards.info/ns/lrm/lrmoo/F28_Expression_Creation
+lrmoo:F28_Expression_Creation rdf:type owl:Class ;
+                              rdfs:subClassOf crm:E65_Creation .
+
+
+###  http://iflastandards.info/ns/lrm/lrmoo/F2_Expression
+lrmoo:F2_Expression rdf:type owl:Class .
+
+
+###  http://iflastandards.info/ns/lrm/lrmoo/F30_Manifestation_Creation
+lrmoo:F30_Manifestation_Creation rdf:type owl:Class ;
+                                 rdfs:subClassOf crm:E65_Creation .
+
+
+###  http://iflastandards.info/ns/lrm/lrmoo/F3_Manifestation
+lrmoo:F3_Manifestation rdf:type owl:Class .
+
+
+###  http://purl.org/dc/terms/BibliographicResource
+<http://purl.org/dc/terms/BibliographicResource> rdf:type owl:Class ;
+                                                 rdfs:subClassOf sunonto:RealExpression .
+
+
+###  http://purl.org/spar/fabio/BookChapter
+fabio:BookChapter rdf:type owl:Class ;
+                  rdfs:subClassOf sunonto:RealExpression .
+
+
+###  http://www.cidoc-crm.org/cidoc-crm/E28_Conceptual_Object
+crm:E28_Conceptual_Object rdf:type owl:Class .
+
+
+###  http://www.cidoc-crm.org/cidoc-crm/E35_Title
+crm:E35_Title rdf:type owl:Class ;
+              rdfs:subClassOf crm:E90_Symbolic_Object .
+
+
+###  http://www.cidoc-crm.org/cidoc-crm/E39_Actor
+crm:E39_Actor rdf:type owl:Class .
+
+
+###  http://www.cidoc-crm.org/cidoc-crm/E53_Place
+crm:E53_Place rdf:type owl:Class .
+
+
+###  http://www.cidoc-crm.org/cidoc-crm/E55_Type
+crm:E55_Type rdf:type owl:Class ;
+             rdfs:subClassOf crm:E28_Conceptual_Object .
+
+
+###  http://www.cidoc-crm.org/cidoc-crm/E56_Language
+crm:E56_Language rdf:type owl:Class ;
+                 rdfs:subClassOf crm:E55_Type .
+
+
+###  http://www.cidoc-crm.org/cidoc-crm/E65_Creation
+crm:E65_Creation rdf:type owl:Class ;
+                 rdfs:subClassOf crm:E7_Activity ,
+                                 sunonto:NovelActivity .
+
+
+###  http://www.cidoc-crm.org/cidoc-crm/E74_Group
+crm:E74_Group rdf:type owl:Class ;
+              rdfs:subClassOf crm:E39_Actor .
+
+
+###  http://www.cidoc-crm.org/cidoc-crm/E7_Activity
+crm:E7_Activity rdf:type owl:Class .
+
+
+###  http://www.cidoc-crm.org/cidoc-crm/E90_Symbolic_Object
+crm:E90_Symbolic_Object rdf:type owl:Class ;
+                        rdfs:subClassOf crm:E28_Conceptual_Object .
+
+
+###  http://www.cidoc-crm.org/cidoc-crm/ExtinctLanguage
+crm:ExtinctLanguage rdf:type owl:Class ;
+                    rdfs:subClassOf crm:RealLanguage .
+
+
+###  http://www.cidoc-crm.org/cidoc-crm/FictionalLanguage
+crm:FictionalLanguage rdf:type owl:Class ;
+                      owl:equivalentClass [ owl:intersectionOf ( crm:E56_Language
+                                                                 [ rdf:type owl:Restriction ;
+                                                                   owl:onProperty sunonto:isFictional ;
+                                                                   owl:hasValue "true"^^xsd:boolean
+                                                                 ]
+                                                               ) ;
+                                            rdf:type owl:Class
+                                          ] .
+
+
+###  http://www.cidoc-crm.org/cidoc-crm/RealLanguage
+crm:RealLanguage rdf:type owl:Class ;
+                 owl:equivalentClass [ owl:intersectionOf ( crm:E56_Language
+                                                            [ rdf:type owl:Restriction ;
+                                                              owl:onProperty sunonto:isFictional ;
+                                                              owl:hasValue "false"^^xsd:boolean
+                                                            ]
+                                                          ) ;
+                                       rdf:type owl:Class
+                                     ] .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Afterword
+sunonto:Afterword rdf:type owl:Class ;
+                  rdfs:subClassOf sunonto:RealExpression .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/AlexZinnober
+sunonto:AlexZinnober rdf:type owl:Class ;
+                     owl:equivalentClass [ rdf:type owl:Class ;
+                                           owl:oneOf ( sunonto:AlexZinnober01
+                                                     )
+                                         ] .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Amaranta
+sunonto:Amaranta rdf:type owl:Class ;
+                 owl:equivalentClass [ rdf:type owl:Class ;
+                                       owl:oneOf ( sunonto:Amaranta01
+                                                   sunonto:Amaranta02
+                                                 )
+                                     ] .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/AnacletaHigueras
+sunonto:AnacletaHigueras rdf:type owl:Class ;
+                         owl:equivalentClass [ rdf:type owl:Class ;
+                                               owl:oneOf ( sunonto:AnacletaHigueras01
+                                                         )
+                                             ] .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Armida
+sunonto:Armida rdf:type owl:Class ;
+               owl:equivalentClass [ rdf:type owl:Class ;
+                                     owl:oneOf ( sunonto:ExSignoraMarne
+                                               )
+                                   ] .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Author
+sunonto:Author rdf:type owl:Class ;
+               rdfs:subClassOf crm:E39_Actor .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Bernadette
+sunonto:Bernadette rdf:type owl:Class ;
+                   owl:equivalentClass [ rdf:type owl:Class ;
+                                         owl:oneOf ( sunonto:Bernadette01
+                                                   )
+                                       ] .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/CommissarioGorin
+sunonto:CommissarioGorin rdf:type owl:Class ;
+                         owl:equivalentClass [ rdf:type owl:Class ;
+                                               owl:oneOf ( sunonto:CommissarioGorin01
+                                                         )
+                                             ] .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/DonAnastasioZamora
+sunonto:DonAnastasioZamora rdf:type owl:Class ;
+                           owl:equivalentClass [ rdf:type owl:Class ;
+                                                 owl:oneOf ( sunonto:DonAnastasioZamora01
+                                                           )
+                                               ] .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/DonaJazmina
+sunonto:DonaJazmina rdf:type owl:Class ;
+                    owl:equivalentClass [ rdf:type owl:Class ;
+                                          owl:oneOf ( sunonto:DonaJazmina01
+                                                    )
+                                        ] .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/DottorMarne
+sunonto:DottorMarne rdf:type owl:Class ;
+                    owl:equivalentClass [ rdf:type owl:Class ;
+                                          owl:oneOf ( sunonto:DottorMarne01
+                                                    )
+                                        ] .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Elfrida
+sunonto:Elfrida rdf:type owl:Class ;
+                owl:equivalentClass [ rdf:type owl:Class ;
+                                      owl:oneOf ( sunonto:Elfrida01
+                                                )
+                                    ] .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/FaustinoHigueras
+sunonto:FaustinoHigueras rdf:type owl:Class ;
+                         owl:equivalentClass [ rdf:type owl:Class ;
+                                               owl:oneOf ( sunonto:FaustinoHigueras01
+                                                         )
+                                             ] .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/FictionalAuthor
+sunonto:FictionalAuthor rdf:type owl:Class ;
+                        rdfs:subClassOf sunonto:Author .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/FictionalExpression
+sunonto:FictionalExpression rdf:type owl:Class ;
+                            rdfs:subClassOf lrmoo:F2_Expression ,
+                                            [ rdf:type owl:Restriction ;
+                                              owl:onProperty sunonto:feeds ;
+                                              owl:hasValue sunonto:MetaDiegeticLevel
+                                            ] .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/FictionalPlace
+sunonto:FictionalPlace rdf:type owl:Class ;
+                       owl:equivalentClass [ owl:intersectionOf ( crm:E53_Place
+                                                                  [ rdf:type owl:Restriction ;
+                                                                    owl:onProperty sunonto:isFictional ;
+                                                                    owl:hasValue "true"^^xsd:boolean
+                                                                  ]
+                                                                ) ;
+                                             rdf:type owl:Class
+                                           ] ;
+                       rdfs:subClassOf crm:E53_Place .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Frame
+sunonto:Frame rdf:type owl:Class ;
+              rdfs:subClassOf sunonto:RealExpression .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/FrameAntagonist
+sunonto:FrameAntagonist rdf:type owl:Class ;
+                        owl:equivalentClass [ owl:intersectionOf ( sunonto:FrameCharacter
+                                                                   [ rdf:type owl:Restriction ;
+                                                                     owl:onProperty sunonto:hasRole ;
+                                                                     owl:hasValue sunonto:AntagonistRole
+                                                                   ]
+                                                                 ) ;
+                                              rdf:type owl:Class
+                                            ] ;
+                        rdfs:subClassOf sunonto:FrameCharacter .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/FrameAssistant
+sunonto:FrameAssistant rdf:type owl:Class ;
+                       owl:equivalentClass [ owl:intersectionOf ( sunonto:FrameCharacter
+                                                                  [ rdf:type owl:Restriction ;
+                                                                    owl:onProperty sunonto:hasRole ;
+                                                                    owl:hasValue sunonto:AssistantRole
+                                                                  ]
+                                                                ) ;
+                                             rdf:type owl:Class
+                                           ] ;
+                       rdfs:subClassOf sunonto:FrameCharacter .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/FrameCharacter
+sunonto:FrameCharacter rdf:type owl:Class ;
+                       owl:equivalentClass [ owl:intersectionOf ( crm:E39_Actor
+                                                                  [ rdf:type owl:Restriction ;
+                                                                    owl:onProperty sunonto:appearsInFrame ;
+                                                                    owl:someValuesFrom sunonto:Frame
+                                                                  ]
+                                                                ) ;
+                                             rdf:type owl:Class
+                                           ] .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/FrameCoprotagonist
+sunonto:FrameCoprotagonist rdf:type owl:Class ;
+                           owl:equivalentClass [ owl:intersectionOf ( sunonto:FrameCharacter
+                                                                      [ rdf:type owl:Restriction ;
+                                                                        owl:onProperty sunonto:hasRole ;
+                                                                        owl:hasValue sunonto:CoprotagonistRole
+                                                                      ]
+                                                                    ) ;
+                                                 rdf:type owl:Class
+                                               ] ;
+                           rdfs:subClassOf sunonto:FrameCharacter .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/FrameObjectOfWill
+sunonto:FrameObjectOfWill rdf:type owl:Class ;
+                          owl:equivalentClass [ owl:intersectionOf ( sunonto:FrameCharacter
+                                                                     [ rdf:type owl:Restriction ;
+                                                                       owl:onProperty sunonto:hasRole ;
+                                                                       owl:hasValue sunonto:ObjectOfWillRole
+                                                                     ]
+                                                                   ) ;
+                                                rdf:type owl:Class
+                                              ] ;
+                          rdfs:subClassOf sunonto:FrameCharacter .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/FramePlace
+sunonto:FramePlace rdf:type owl:Class ;
+                   owl:equivalentClass [ owl:intersectionOf ( crm:E53_Place
+                                                              [ rdf:type owl:Restriction ;
+                                                                owl:onProperty sunonto:appearsInFrame ;
+                                                                owl:someValuesFrom sunonto:Frame
+                                                              ]
+                                                            ) ;
+                                         rdf:type owl:Class
+                                       ] ;
+                   rdfs:subClassOf crm:E53_Place .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/FrameProtagonist
+sunonto:FrameProtagonist rdf:type owl:Class ;
+                         owl:equivalentClass [ owl:intersectionOf ( sunonto:FrameCharacter
+                                                                    [ rdf:type owl:Restriction ;
+                                                                      owl:onProperty sunonto:hasRole ;
+                                                                      owl:hasValue sunonto:ProtagonistRole
+                                                                    ]
+                                                                  ) ;
+                                               rdf:type owl:Class
+                                             ] ;
+                         rdfs:subClassOf sunonto:FrameCharacter .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Franziska
+sunonto:Franziska rdf:type owl:Class ;
+                  owl:equivalentClass [ rdf:type owl:Class ;
+                                        owl:oneOf ( sunonto:Franziska01
+                                                  )
+                                      ] .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Genre
+sunonto:Genre rdf:type owl:Class ;
+              rdfs:subClassOf crm:E90_Symbolic_Object .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Incipit
+sunonto:Incipit rdf:type owl:Class ;
+                rdfs:subClassOf sunonto:FictionalExpression ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty sunonto:feeds ;
+                                  owl:hasValue sunonto:MetaDiegeticLevel
+                                ] .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/IncipitAntagonist
+sunonto:IncipitAntagonist rdf:type owl:Class ;
+                          owl:equivalentClass [ owl:intersectionOf ( sunonto:IncipitCharacter
+                                                                     [ rdf:type owl:Restriction ;
+                                                                       owl:onProperty sunonto:hasRole ;
+                                                                       owl:hasValue sunonto:AntagonistRole
+                                                                     ]
+                                                                   ) ;
+                                                rdf:type owl:Class
+                                              ] ;
+                          rdfs:subClassOf sunonto:IncipitCharacter .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/IncipitAssistant
+sunonto:IncipitAssistant rdf:type owl:Class ;
+                         owl:equivalentClass [ owl:intersectionOf ( sunonto:IncipitCharacter
+                                                                    [ rdf:type owl:Restriction ;
+                                                                      owl:onProperty sunonto:hasRole ;
+                                                                      owl:hasValue sunonto:AssistantRole
+                                                                    ]
+                                                                  ) ;
+                                               rdf:type owl:Class
+                                             ] ;
+                         rdfs:subClassOf sunonto:IncipitCharacter .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/IncipitCharacter
+sunonto:IncipitCharacter rdf:type owl:Class ;
+                         owl:equivalentClass [ owl:intersectionOf ( crm:E39_Actor
+                                                                    [ rdf:type owl:Restriction ;
+                                                                      owl:onProperty sunonto:appearsInIncipit ;
+                                                                      owl:someValuesFrom sunonto:Incipit
+                                                                    ]
+                                                                  ) ;
+                                               rdf:type owl:Class
+                                             ] .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/IncipitCoprotagonist
+sunonto:IncipitCoprotagonist rdf:type owl:Class ;
+                             owl:equivalentClass [ owl:intersectionOf ( sunonto:IncipitCharacter
+                                                                        [ rdf:type owl:Restriction ;
+                                                                          owl:onProperty sunonto:hasRole ;
+                                                                          owl:hasValue sunonto:CoprotagonistRole
+                                                                        ]
+                                                                      ) ;
+                                                   rdf:type owl:Class
+                                                 ] .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/IncipitObjectOfWill
+sunonto:IncipitObjectOfWill rdf:type owl:Class ;
+                            owl:equivalentClass [ owl:intersectionOf ( sunonto:IncipitCharacter
+                                                                       [ rdf:type owl:Restriction ;
+                                                                         owl:onProperty sunonto:hasRole ;
+                                                                         owl:hasValue sunonto:ObjectOfWillRole
+                                                                       ]
+                                                                     ) ;
+                                                  rdf:type owl:Class
+                                                ] ;
+                            rdfs:subClassOf sunonto:IncipitCharacter .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/IncipitPlace
+sunonto:IncipitPlace rdf:type owl:Class ;
+                     owl:equivalentClass [ owl:intersectionOf ( crm:E53_Place
+                                                                [ rdf:type owl:Restriction ;
+                                                                  owl:onProperty sunonto:appearsInIncipit ;
+                                                                  owl:someValuesFrom sunonto:Incipit
+                                                                ]
+                                                              ) ;
+                                           rdf:type owl:Class
+                                         ] ;
+                     rdfs:subClassOf crm:E53_Place .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/IncipitProtagonist
+sunonto:IncipitProtagonist rdf:type owl:Class ;
+                           owl:equivalentClass [ owl:intersectionOf ( sunonto:IncipitCharacter
+                                                                      [ rdf:type owl:Restriction ;
+                                                                        owl:onProperty sunonto:hasRole ;
+                                                                        owl:hasValue sunonto:ProtagonistRole
+                                                                      ]
+                                                                    ) ;
+                                                 rdf:type owl:Class
+                                               ] ;
+                           rdfs:subClassOf sunonto:IncipitCharacter .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/IncipitTitle
+sunonto:IncipitTitle rdf:type owl:Class ;
+                     rdfs:subClassOf crm:E35_Title .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Influence
+sunonto:Influence rdf:type owl:Class ;
+                  rdfs:subClassOf crm:E90_Symbolic_Object .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/IrinaPiperin
+sunonto:IrinaPiperin rdf:type owl:Class ;
+                     owl:equivalentClass [ rdf:type owl:Class ;
+                                           owl:oneOf ( sunonto:IrinaPiperin01
+                                                     )
+                                         ] .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Jacinta
+sunonto:Jacinta rdf:type owl:Class ;
+                owl:equivalentClass [ rdf:type owl:Class ;
+                                      owl:oneOf ( sunonto:Jacinta01
+                                                )
+                                    ] .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Jojo
+sunonto:Jojo rdf:type owl:Class ;
+             owl:equivalentClass [ rdf:type owl:Class ;
+                                   owl:oneOf ( sunonto:Jojo01
+                                             )
+                                 ] .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Lorna
+sunonto:Lorna rdf:type owl:Class ;
+              owl:equivalentClass [ rdf:type owl:Class ;
+                                    owl:oneOf ( sunonto:Lorna01
+                                                sunonto:Lorna02
+                                              )
+                                  ] .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Makiko
+sunonto:Makiko rdf:type owl:Class ;
+               owl:equivalentClass [ rdf:type owl:Class ;
+                                     owl:oneOf ( sunonto:Makiko01
+                                               )
+                                   ] .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/MorjorieStubbs
+sunonto:MorjorieStubbs rdf:type owl:Class ;
+                       owl:equivalentClass [ rdf:type owl:Class ;
+                                             owl:oneOf ( sunonto:MorjotieStubbs01
+                                                       )
+                                           ] .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Nacho
+sunonto:Nacho rdf:type owl:Class ;
+              owl:equivalentClass [ rdf:type owl:Class ;
+                                    owl:oneOf ( sunonto:Nacho01
+                                              )
+                                  ] .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/NarrativeLevel
+sunonto:NarrativeLevel rdf:type owl:Class ;
+                       owl:equivalentClass [ rdf:type owl:Class ;
+                                             owl:oneOf ( sunonto:DiegeticLevel
+                                                         sunonto:ExtraDiegeticLevel
+                                                         sunonto:MetaDiegeticLevel
+                                                       )
+                                           ] ;
+                       rdfs:subClassOf crm:E28_Conceptual_Object .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/NovelActivity
+sunonto:NovelActivity rdf:type owl:Class ;
+                      rdfs:subClassOf crm:E7_Activity .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/NovelGorup
+sunonto:NovelGorup rdf:type owl:Class ;
+                   owl:equivalentClass [ owl:intersectionOf ( crm:E74_Group
+                                                              [ rdf:type owl:Restriction ;
+                                                                owl:onProperty sunonto:appearsIn ;
+                                                                owl:someValuesFrom fabio:BookChapter
+                                                              ]
+                                                            ) ;
+                                         rdf:type owl:Class
+                                       ] ;
+                   rdfs:subClassOf crm:E74_Group .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/NovelRole
+sunonto:NovelRole rdf:type owl:Class ;
+                  rdfs:subClassOf crm:E28_Conceptual_Object .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/OtherActivity
+sunonto:OtherActivity rdf:type owl:Class ;
+                      rdfs:subClassOf sunonto:NovelActivity .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/OtherFragments
+sunonto:OtherFragments rdf:type owl:Class ;
+                       rdfs:subClassOf sunonto:FictionalExpression .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Preface
+sunonto:Preface rdf:type owl:Class ;
+                rdfs:subClassOf sunonto:RealExpression .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/ProfessorKawasaki
+sunonto:ProfessorKawasaki rdf:type owl:Class ;
+                          owl:equivalentClass [ rdf:type owl:Class ;
+                                                owl:oneOf ( sunonto:ProfessorKawasaki01
+                                                          )
+                                              ] .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/RealAuthor
+sunonto:RealAuthor rdf:type owl:Class ;
+                   rdfs:subClassOf sunonto:Author .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/RealExpression
+sunonto:RealExpression rdf:type owl:Class ;
+                       rdfs:subClassOf lrmoo:F2_Expression .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/RealPlace
+sunonto:RealPlace rdf:type owl:Class ;
+                  owl:equivalentClass [ owl:intersectionOf ( crm:E53_Place
+                                                             [ rdf:type owl:Restriction ;
+                                                               owl:onProperty sunonto:isFictional ;
+                                                               owl:hasValue "false"^^xsd:boolean
+                                                             ]
+                                                           ) ;
+                                        rdf:type owl:Class
+                                      ] ;
+                  rdfs:subClassOf crm:E53_Place .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/RomanzoCimbrico
+sunonto:RomanzoCimbrico rdf:type owl:Class ;
+                        rdfs:subClassOf sunonto:Influence .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/RomanzoCimmerico
+sunonto:RomanzoCimmerico rdf:type owl:Class ;
+                         rdfs:subClassOf sunonto:Influence .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/RomanzoFrancese
+sunonto:RomanzoFrancese rdf:type owl:Class ;
+                        rdfs:subClassOf sunonto:Influence .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/RomanzoGiapponese
+sunonto:RomanzoGiapponese rdf:type owl:Class ;
+                          rdfs:subClassOf sunonto:Influence .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/RomanzoIrcanico
+sunonto:RomanzoIrcanico rdf:type owl:Class ;
+                        rdfs:subClassOf sunonto:Influence .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/RomanzoPolacco
+sunonto:RomanzoPolacco rdf:type owl:Class ;
+                       rdfs:subClassOf sunonto:Influence .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/RomanzoSvizzero
+sunonto:RomanzoSvizzero rdf:type owl:Class ;
+                        rdfs:subClassOf sunonto:Influence .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/RuediLoSvizzero
+sunonto:RuediLoSvizzero rdf:type owl:Class ;
+                        owl:equivalentClass [ rdf:type owl:Class ;
+                                              owl:oneOf ( sunonto:RuediLoSvizzero01
+                                                        )
+                                            ] .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Sibylle
+sunonto:Sibylle rdf:type owl:Class ;
+                owl:equivalentClass [ rdf:type owl:Class ;
+                                      owl:oneOf ( sunonto:Sibylle01
+                                                )
+                                    ] .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/SignorKauderer
+sunonto:SignorKauderer rdf:type owl:Class ;
+                       owl:equivalentClass [ rdf:type owl:Class ;
+                                             owl:oneOf ( sunonto:Kauderer01
+                                                         sunonto:Kauderer02
+                                                       )
+                                           ] .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/SignorOkeda
+sunonto:SignorOkeda rdf:type owl:Class ;
+                    owl:equivalentClass [ rdf:type owl:Class ;
+                                          owl:oneOf ( sunonto:SignorOkeda01
+                                                    )
+                                        ] .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/SignoraMiyagi
+sunonto:SignoraMiyagi rdf:type owl:Class ;
+                      owl:equivalentClass [ rdf:type owl:Class ;
+                                            owl:oneOf ( sunonto:SignoraMiyagi01
+                                                      )
+                                          ] .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/TextualActivity
+sunonto:TextualActivity rdf:type owl:Class ;
+                        rdfs:subClassOf crm:E55_Type .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/UnknownAuthor
+sunonto:UnknownAuthor rdf:type owl:Class ;
+                      owl:equivalentClass [ owl:intersectionOf ( sunonto:Author
+                                                                 [ rdf:type owl:Restriction ;
+                                                                   owl:onProperty sunonto:isUnknown ;
+                                                                   owl:hasValue "true"^^xsd:boolean
+                                                                 ]
+                                                               ) ;
+                                            rdf:type owl:Class
+                                          ] ;
+                      rdfs:subClassOf sunonto:Author .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Valeriano
+sunonto:Valeriano rdf:type owl:Class ;
+                  owl:equivalentClass [ rdf:type owl:Class ;
+                                        owl:oneOf ( sunonto:Valeriano01
+                                                  )
+                                      ] .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/VladaTatarescu
+sunonto:VladaTatarescu rdf:type owl:Class ;
+                       owl:equivalentClass [ rdf:type owl:Class ;
+                                             owl:oneOf ( sunonto:VladaTatarescu01
+                                                       )
+                                           ] .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/WIll
+sunonto:WIll rdf:type owl:Class ;
+             rdfs:subClassOf crm:E55_Type .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Willing
+sunonto:Willing rdf:type owl:Class ;
+                rdfs:subClassOf sunonto:OtherActivity .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/ZwidaOzkart
+sunonto:ZwidaOzkart rdf:type owl:Class ;
+                    owl:equivalentClass [ rdf:type owl:Class ;
+                                          owl:oneOf ( sunonto:Zwida01
+                                                      sunonto:Zwida02
+                                                    )
+                                        ] .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/«io»
+<http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/«io»> rdf:type owl:Class ;
+                                                                                      owl:equivalentClass [ rdf:type owl:Class ;
+                                                                                                            owl:oneOf ( sunonto:ImplicitProtagonist
+                                                                                                                      )
+                                                                                                          ] .
+
+
+#################################################################
+#    Individuals
+#################################################################
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/APO
+sunonto:APO rdf:type owl:NamedIndividual ,
+                     crm:E39_Actor ;
+            sunonto:appearsInFrame sunonto:FrameChapter06 .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/ATreatiseOnNewPhilosophicalInstruments
+sunonto:ATreatiseOnNewPhilosophicalInstruments rdf:type owl:NamedIndividual ,
+                                                        <http://purl.org/dc/terms/BibliographicResource> .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/AbitatoMalbork
+sunonto:AbitatoMalbork rdf:type owl:NamedIndividual ,
+                                sunonto:IncipitTitle ;
+                       crm:P190_has_symbolic_content "Fuori dall'abitato di malbork" .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/AfterwordCreation
+sunonto:AfterwordCreation rdf:type owl:NamedIndividual ,
+                                   lrmoo:F28_Expression_Creation ;
+                          crm:P14_carried_out_by sunonto:GiovanniRaboni .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/AlbergoDelGiglioMarino
+sunonto:AlbergoDelGiglioMarino rdf:type owl:NamedIndividual ,
+                                        crm:E53_Place ;
+                               sunonto:appearsInIncipit sunonto:Incipit03 ;
+                               sunonto:isFictional "true"^^xsd:boolean .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/AlexZinnober01
+sunonto:AlexZinnober01 rdf:type owl:NamedIndividual ,
+                                crm:E39_Actor ;
+                       sunonto:appearsInIncipit sunonto:Incipit04 ;
+                       sunonto:hasRole sunonto:ProtagonistRole .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Alexandra
+sunonto:Alexandra rdf:type owl:NamedIndividual ,
+                           crm:E39_Actor ;
+                  sunonto:appearsInFrame sunonto:FrameChapter09 ;
+                  sunonto:hasAlternate sunonto:Corinna .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/AlexandreDumas
+sunonto:AlexandreDumas rdf:type owl:NamedIndividual ,
+                                sunonto:RealAuthor .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Alfonsina
+sunonto:Alfonsina rdf:type owl:NamedIndividual ,
+                           crm:E39_Actor ;
+                  sunonto:appearsInFrame sunonto:FrameChapter09 ;
+                  sunonto:hasAlternate sunonto:Corinna .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Amaranta01
+sunonto:Amaranta01 rdf:type owl:NamedIndividual ,
+                            crm:E39_Actor ;
+                   sunonto:appearsInIncipit sunonto:Incipit09 ;
+                   sunonto:hasRole sunonto:ObjectOfWillRole .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Amaranta02
+sunonto:Amaranta02 rdf:type owl:NamedIndividual ,
+                            crm:E39_Actor ;
+                   sunonto:appearsInIncipit sunonto:Incipit10 ;
+                   sunonto:hasRole sunonto:ObjectOfWillRole .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/AnacletaHigueras01
+sunonto:AnacletaHigueras01 rdf:type owl:NamedIndividual ,
+                                    crm:E39_Actor ;
+                           sunonto:appearsInIncipit sunonto:Incipit09 .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/AnatolyAnatolin
+sunonto:AnatolyAnatolin rdf:type owl:NamedIndividual ;
+                        sunonto:appearsInFrame sunonto:FrameChapter10 .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/AntagonistRole
+sunonto:AntagonistRole rdf:type owl:NamedIndividual ,
+                                sunonto:NovelRole .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Antaguitania
+sunonto:Antaguitania rdf:type owl:NamedIndividual ,
+                              sunonto:FictionalPlace ;
+                     sunonto:appearsInFrame sunonto:FrameChapter09 .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/ArkadianPorphyritch
+sunonto:ArkadianPorphyritch rdf:type owl:NamedIndividual ,
+                                     crm:E39_Actor ;
+                            sunonto:appearsInFrame sunonto:FrameChapter10 .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/ArsMagnaCreation
+sunonto:ArsMagnaCreation rdf:type owl:NamedIndividual ,
+                                  lrmoo:F28_Expression_Creation ;
+                         lrmoo:R17_created sunonto:ArsMagnaLucisEtUmbrae ;
+                         crm:P14_carried_out_by sunonto:AthanasiusKircher .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/ArsMagnaLucisEtUmbrae
+sunonto:ArsMagnaLucisEtUmbrae rdf:type owl:NamedIndividual ,
+                                       <http://purl.org/dc/terms/BibliographicResource> .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/AssistantRole
+sunonto:AssistantRole rdf:type owl:NamedIndividual ,
+                               sunonto:NovelRole .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/AthanasiusKircher
+sunonto:AthanasiusKircher rdf:type owl:NamedIndividual .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Bagnante
+sunonto:Bagnante rdf:type owl:NamedIndividual ,
+                          crm:E39_Actor ;
+                 sunonto:appearsInFrame sunonto:FrameChapter06 ;
+                 sunonto:resembles sunonto:Lettrice ;
+                 sunonto:isUnknown "true"^^xsd:boolean .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Bar
+sunonto:Bar rdf:type owl:NamedIndividual ,
+                     crm:E53_Place ;
+            sunonto:appearsInFrame sunonto:FrameChapter05 ,
+                                   sunonto:FrameChapter06 ,
+                                   sunonto:FrameChapter07 ;
+            sunonto:appearsInIncipit sunonto:Incipit01 ;
+            sunonto:isFictional "true"^^xsd:boolean .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Belgio
+sunonto:Belgio rdf:type owl:NamedIndividual ,
+                        crm:E53_Place ;
+               sunonto:appearsInIncipit sunonto:Incipit02 ;
+               sunonto:isFictional "false"^^xsd:boolean .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Belvedere
+sunonto:Belvedere rdf:type owl:NamedIndividual ,
+                           crm:E53_Place ;
+                  sunonto:appearsInIncipit sunonto:Incipit03 ;
+                  sunonto:isFictional "true"^^xsd:boolean .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Bernadette01
+sunonto:Bernadette01 rdf:type owl:NamedIndividual ,
+                              crm:E39_Actor ;
+                     sunonto:appearsInIncipit sunonto:Incipit05 ;
+                     sunonto:hasRole sunonto:AssistantRole .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/BertrandVandelverde
+sunonto:BertrandVandelverde rdf:type owl:NamedIndividual ;
+                            sunonto:appearsInFrame sunonto:FrameChapter05 ,
+                                                   sunonto:FrameChapter06 .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/CalixtoBandera
+sunonto:CalixtoBandera rdf:type owl:NamedIndividual ;
+                       sunonto:appearsInFrame sunonto:FrameChapter09 ,
+                                              sunonto:FrameChapter10 .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Campus
+sunonto:Campus rdf:type owl:NamedIndividual ,
+                        crm:E53_Place ;
+               sunonto:appearsInIncipit sunonto:Incipit06 ;
+               sunonto:isFictional "true"^^xsd:boolean .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Casa
+sunonto:Casa rdf:type owl:NamedIndividual ;
+             sunonto:appearsInFrame sunonto:FrameChapter01 ;
+             sunonto:appearsInIncipit sunonto:Incipit06 ;
+             sunonto:isFictional "true"^^xsd:boolean .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/CasaEditrice
+sunonto:CasaEditrice rdf:type owl:NamedIndividual ;
+                     sunonto:appearsInFrame sunonto:FrameChapter05 ;
+                     sunonto:isFictional "true"^^xsd:boolean .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/CasaLettrice
+sunonto:CasaLettrice rdf:type owl:NamedIndividual ,
+                              crm:E53_Place ;
+                     sunonto:appearsInFrame sunonto:FrameChapter07 ;
+                     sunonto:isFictional "true"^^xsd:boolean .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/CedarStreet
+sunonto:CedarStreet rdf:type owl:NamedIndividual ,
+                             crm:E53_Place ;
+                    sunonto:appearsInIncipit sunonto:Incipit06 .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Chapter01
+sunonto:Chapter01 rdf:type owl:NamedIndividual ,
+                           fabio:BookChapter ;
+                  sunonto:contains sunonto:FrameChapter01 ,
+                                   sunonto:Incipit01 ;
+                  sunonto:hasNext sunonto:Chapter02 .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Chapter02
+sunonto:Chapter02 rdf:type owl:NamedIndividual ,
+                           fabio:BookChapter ;
+                  sunonto:contains sunonto:FrameChapter02 ,
+                                   sunonto:Incipit02 ;
+                  sunonto:hasNext sunonto:Chapter03 .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Chapter03
+sunonto:Chapter03 rdf:type owl:NamedIndividual ,
+                           fabio:BookChapter ;
+                  sunonto:contains sunonto:FrameChapter03 ,
+                                   sunonto:Incipit03 ;
+                  sunonto:hasNext sunonto:Chapter04 .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Chapter04
+sunonto:Chapter04 rdf:type owl:NamedIndividual ,
+                           fabio:BookChapter ;
+                  sunonto:contains sunonto:FrameChapter04 ,
+                                   sunonto:Incipit04 ;
+                  sunonto:hasNext sunonto:Chapter05 .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Chapter05
+sunonto:Chapter05 rdf:type owl:NamedIndividual ,
+                           fabio:BookChapter ;
+                  sunonto:contains sunonto:FrameChapter05 ,
+                                   sunonto:Incipit05 ;
+                  sunonto:hasNext sunonto:Chapter06 .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Chapter06
+sunonto:Chapter06 rdf:type owl:NamedIndividual ,
+                           fabio:BookChapter ;
+                  sunonto:contains sunonto:FrameChapter06 ,
+                                   sunonto:Incipit06 ;
+                  sunonto:hasNext sunonto:Chapter07 .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Chapter07
+sunonto:Chapter07 rdf:type owl:NamedIndividual ,
+                           fabio:BookChapter ;
+                  sunonto:contains sunonto:FrameChapter07 ,
+                                   sunonto:Incipit07 ;
+                  sunonto:hasNext sunonto:Chapter08 .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Chapter08
+sunonto:Chapter08 rdf:type owl:NamedIndividual ,
+                           fabio:BookChapter ;
+                  sunonto:contains sunonto:FrameChapter08 ,
+                                   sunonto:Incipit08 ;
+                  sunonto:hasNext sunonto:Chapter09 .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Chapter09
+sunonto:Chapter09 rdf:type owl:NamedIndividual ,
+                           fabio:BookChapter ;
+                  sunonto:contains sunonto:FrameChapter09 ,
+                                   sunonto:Incipit09 ;
+                  sunonto:hasNext sunonto:Chapter10 .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Chapter10
+sunonto:Chapter10 rdf:type owl:NamedIndividual ,
+                           fabio:BookChapter ;
+                  sunonto:contains sunonto:FrameChapter10 ,
+                                   sunonto:Incipit10 ;
+                  sunonto:hasNext sunonto:Chapter11 .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Chapter11
+sunonto:Chapter11 rdf:type owl:NamedIndividual ,
+                           fabio:BookChapter ;
+                  sunonto:contains sunonto:FrameChapter11 ;
+                  sunonto:hasNext sunonto:Chapter12 .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Chapter12
+sunonto:Chapter12 rdf:type owl:NamedIndividual ,
+                           fabio:BookChapter ;
+                  sunonto:contains sunonto:FrameChapter12 .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/ChessWIll
+sunonto:ChessWIll rdf:type owl:NamedIndividual ,
+                           sunonto:WIll ;
+                  crm:P190_has_symbolic_content "A me piacciono i libri in cui tutti i misteri e le angosce passano attraverso una mente esatta e fredda e senza ombre come quella d'un giocatore di scacchi" .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Chicago
+sunonto:Chicago rdf:type owl:NamedIndividual ,
+                         crm:E53_Place ;
+                sunonto:appearsInIncipit sunonto:Incipit05 ;
+                sunonto:isFictional "false"^^xsd:boolean .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/ChiesaSantApollonia
+sunonto:ChiesaSantApollonia rdf:type owl:NamedIndividual ,
+                                     crm:E53_Place ;
+                            sunonto:appearsInIncipit sunonto:Incipit04 .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Cimbro
+sunonto:Cimbro rdf:type owl:NamedIndividual ,
+                        crm:E56_Language ;
+               sunonto:isFictional "false"^^xsd:boolean .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Cimmerio
+sunonto:Cimmerio rdf:type owl:NamedIndividual ,
+                          crm:E56_Language ,
+                          crm:ExtinctLanguage ;
+                 sunonto:isFictional "false"^^xsd:boolean .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/CommissarioGorin01
+sunonto:CommissarioGorin01 rdf:type owl:NamedIndividual ,
+                                    crm:E39_Actor ;
+                           sunonto:appearsInIncipit sunonto:Incipit01 ;
+                           sunonto:hasRole sunonto:AssistantRole .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/ConcreteWill
+sunonto:ConcreteWill rdf:type owl:NamedIndividual ,
+                              sunonto:WIll ;
+                     crm:P190_has_symbolic_content "Preferisco i romanzi che mi fanno entrare subito in un mondo dove ogni cosa è precisa, concreta, ben specificata" .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/CoprotagonistRole
+sunonto:CoprotagonistRole rdf:type owl:NamedIndividual ,
+                                   sunonto:NovelRole .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Corinna
+sunonto:Corinna rdf:type owl:NamedIndividual ,
+                         crm:E39_Actor ;
+                sunonto:appearsInFrame sunonto:FrameChapter09 ;
+                sunonto:resembles sunonto:Lotaria .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/CostaScoscesa
+sunonto:CostaScoscesa rdf:type owl:NamedIndividual ,
+                               sunonto:IncipitTitle ;
+                      crm:P190_has_symbolic_content "Sporgendosi dalla costa scoscesa" .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/DeMagiaNaturali
+sunonto:DeMagiaNaturali rdf:type owl:NamedIndividual ,
+                                 <http://purl.org/dc/terms/BibliographicResource> .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/DelittoECastigo
+sunonto:DelittoECastigo rdf:type owl:NamedIndividual ,
+                                 <http://purl.org/dc/terms/BibliographicResource> .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/DelittoecastigoCreation
+sunonto:DelittoecastigoCreation rdf:type owl:NamedIndividual ,
+                                         lrmoo:F28_Expression_Creation ;
+                                lrmoo:R17_created sunonto:DelittoECastigo ;
+                                crm:P14_carried_out_by sunonto:Dostoevskij .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/DemagianaturaliCreation
+sunonto:DemagianaturaliCreation rdf:type owl:NamedIndividual ,
+                                         lrmoo:F28_Expression_Creation ;
+                                lrmoo:R17_created sunonto:DeMagiaNaturali ;
+                                crm:P14_carried_out_by sunonto:GiovanniBattistadellaPorta .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/DiegeticLevel
+sunonto:DiegeticLevel rdf:type owl:NamedIndividual ,
+                               sunonto:NarrativeLevel .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/DiscomfortWIll
+sunonto:DiscomfortWIll rdf:type owl:NamedIndividual ,
+                                sunonto:WIll ;
+                       crm:P190_has_symbolic_content "I romanzi che preferisco sono quelli che comunicano un senso di disagio fin dalla prima pagina" .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/DonAnastasioZamora01
+sunonto:DonAnastasioZamora01 rdf:type owl:NamedIndividual ,
+                                      crm:E39_Actor ;
+                             sunonto:appearsInIncipit sunonto:Incipit09 .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/DonaJazmina01
+sunonto:DonaJazmina01 rdf:type owl:NamedIndividual ,
+                               crm:E39_Actor ;
+                      sunonto:appearsInIncipit sunonto:Incipit09 ;
+                      sunonto:hasRole sunonto:AntagonistRole .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Dostoevskij
+sunonto:Dostoevskij rdf:type owl:NamedIndividual .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/DottorCavedagna
+sunonto:DottorCavedagna rdf:type owl:NamedIndividual ;
+                        sunonto:appearsInFrame sunonto:FrameChapter05 ,
+                                               sunonto:FrameChapter06 ;
+                        sunonto:hasRole sunonto:AssistantRole .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/DottorMarne01
+sunonto:DottorMarne01 rdf:type owl:NamedIndividual ,
+                               crm:E39_Actor ;
+                      sunonto:appearsInIncipit sunonto:Incipit01 .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Elfrida01
+sunonto:Elfrida01 rdf:type owl:NamedIndividual ,
+                           crm:E39_Actor ;
+                  sunonto:appearsInIncipit sunonto:Incipit07 .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/EndWill
+sunonto:EndWill rdf:type owl:NamedIndividual ,
+                         sunonto:WIll ;
+                crm:P190_has_symbolic_content "Il libro che cerco è quello che dà il senso del mondo dopo la fine del mondo, il senso che il mondo è la fine di tutto ciò che c'è al mondo, che la sola cosa che ci sia al mondo è la fine del mondo" .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/ErmesMarana
+sunonto:ErmesMarana rdf:type owl:NamedIndividual ,
+                             crm:E39_Actor ;
+                    sunonto:appearsInFrame sunonto:FrameChapter06 ,
+                                           sunonto:FrameChapter07 ;
+                    sunonto:hasRole sunonto:AntagonistRole .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/ExSignoraMarne
+sunonto:ExSignoraMarne rdf:type owl:NamedIndividual ,
+                                crm:E39_Actor ;
+                       sunonto:appearsInIncipit sunonto:Incipit01 ;
+                       sunonto:hasRole sunonto:ObjectOfWillRole ;
+                       sunonto:resembles sunonto:Lettrice .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/ExtraDiegeticLevel
+sunonto:ExtraDiegeticLevel rdf:type owl:NamedIndividual ,
+                                    sunonto:NarrativeLevel .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/FaustinoHigueras01
+sunonto:FaustinoHigueras01 rdf:type owl:NamedIndividual ,
+                                    crm:E39_Actor ;
+                           sunonto:appearsInIncipit sunonto:Incipit09 .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/FoglieIlluminate
+sunonto:FoglieIlluminate rdf:type owl:NamedIndividual ,
+                                  sunonto:IncipitTitle ;
+                         crm:P190_has_symbolic_content "Sul tappeto di foglie illuminate dalla luna" .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Fontainebleau
+sunonto:Fontainebleau rdf:type owl:NamedIndividual ,
+                               crm:E53_Place ;
+                      sunonto:appearsInIncipit sunonto:Incipit05 ;
+                      sunonto:isFictional "false"^^xsd:boolean .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Forgery
+sunonto:Forgery rdf:type owl:NamedIndividual ,
+                         sunonto:TextualActivity .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/FossaVuota
+sunonto:FossaVuota rdf:type owl:NamedIndividual ,
+                            sunonto:IncipitTitle ;
+                   crm:P190_has_symbolic_content "Intorno a una fossa vuota" .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/FrameChapter01
+sunonto:FrameChapter01 rdf:type owl:NamedIndividual ,
+                                sunonto:Frame ;
+                       sunonto:feeds sunonto:ExtraDiegeticLevel .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/FrameChapter02
+sunonto:FrameChapter02 rdf:type owl:NamedIndividual ,
+                                sunonto:Frame ;
+                       sunonto:feeds sunonto:DiegeticLevel .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/FrameChapter03
+sunonto:FrameChapter03 rdf:type owl:NamedIndividual ,
+                                sunonto:Frame ;
+                       sunonto:feeds sunonto:DiegeticLevel .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/FrameChapter04
+sunonto:FrameChapter04 rdf:type owl:NamedIndividual ,
+                                sunonto:Frame ;
+                       sunonto:feeds sunonto:DiegeticLevel .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/FrameChapter05
+sunonto:FrameChapter05 rdf:type owl:NamedIndividual ,
+                                sunonto:Frame ;
+                       sunonto:feeds sunonto:DiegeticLevel .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/FrameChapter06
+sunonto:FrameChapter06 rdf:type owl:NamedIndividual ,
+                                sunonto:Frame .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/FrameChapter07
+sunonto:FrameChapter07 rdf:type owl:NamedIndividual ,
+                                sunonto:Frame ;
+                       sunonto:feeds sunonto:ExtraDiegeticLevel .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/FrameChapter08
+sunonto:FrameChapter08 rdf:type owl:NamedIndividual ,
+                                sunonto:Frame ;
+                       sunonto:feeds sunonto:MetaDiegeticLevel .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/FrameChapter09
+sunonto:FrameChapter09 rdf:type owl:NamedIndividual ,
+                                sunonto:Frame ;
+                       sunonto:feeds sunonto:DiegeticLevel .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/FrameChapter10
+sunonto:FrameChapter10 rdf:type owl:NamedIndividual ,
+                                sunonto:Frame ;
+                       sunonto:feeds sunonto:DiegeticLevel .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/FrameChapter11
+sunonto:FrameChapter11 rdf:type owl:NamedIndividual ,
+                                sunonto:Frame ;
+                       sunonto:feeds sunonto:DiegeticLevel .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/FrameChapter12
+sunonto:FrameChapter12 rdf:type owl:NamedIndividual ,
+                                sunonto:Frame ;
+                       sunonto:feeds sunonto:DiegeticLevel .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Francese
+sunonto:Francese rdf:type owl:NamedIndividual ,
+                          crm:E56_Language ;
+                 sunonto:isFictional "false"^^xsd:boolean .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Franziska01
+sunonto:Franziska01 rdf:type owl:NamedIndividual ,
+                             crm:E39_Actor ;
+                    sunonto:appearsInIncipit sunonto:Incipit10 ;
+                    sunonto:hasRole sunonto:ObjectOfWillRole .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Galliani
+sunonto:Galliani rdf:type owl:NamedIndividual ;
+                 sunonto:appearsInFrame sunonto:FrameChapter04 ;
+                 sunonto:hasRole sunonto:AssistantRole .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Gertrude
+sunonto:Gertrude rdf:type owl:NamedIndividual ,
+                          crm:E39_Actor ;
+                 sunonto:appearsInFrame sunonto:FrameChapter09 ;
+                 sunonto:hasAlternate sunonto:Corinna .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Giapponese
+sunonto:Giapponese rdf:type owl:NamedIndividual ,
+                            crm:E56_Language ;
+                   sunonto:isFictional "false"^^xsd:boolean .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/GiardinodiGiada
+sunonto:GiardinodiGiada rdf:type owl:NamedIndividual ,
+                                 crm:E53_Place ;
+                        sunonto:appearsInIncipit sunonto:Incipit05 .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/GiovanniBattistadellaPorta
+sunonto:GiovanniBattistadellaPorta rdf:type owl:NamedIndividual .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/GiovanniRaboni
+sunonto:GiovanniRaboni rdf:type owl:NamedIndividual .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/GrosvenorAvenue
+sunonto:GrosvenorAvenue rdf:type owl:NamedIndividual ,
+                                 crm:E53_Place ;
+                        sunonto:appearsInIncipit sunonto:Incipit06 .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/HillsideDrive
+sunonto:HillsideDrive rdf:type owl:NamedIndividual ,
+                               crm:E53_Place ;
+                      sunonto:appearsInIncipit sunonto:Incipit06 .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/IlVentoELaVertigine
+sunonto:IlVentoELaVertigine rdf:type owl:NamedIndividual ,
+                                     sunonto:IncipitTitle ;
+                            crm:P190_has_symbolic_content "Senza temere il vento e la vertigine" .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Imitation
+sunonto:Imitation rdf:type owl:NamedIndividual ,
+                           sunonto:TextualActivity .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/ImplicitProtagonist
+sunonto:ImplicitProtagonist rdf:type owl:NamedIndividual ,
+                                     crm:E39_Actor ;
+                            sunonto:appearsInIncipit sunonto:Incipit01 ,
+                                                     sunonto:Incipit02 ,
+                                                     sunonto:Incipit03 ,
+                                                     sunonto:Incipit06 ,
+                                                     sunonto:Incipit07 ,
+                                                     sunonto:Incipit08 ,
+                                                     sunonto:Incipit10 ;
+                            sunonto:hasRole sunonto:ProtagonistRole ;
+                            sunonto:isUnknown "true"^^xsd:boolean .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Incipit01
+sunonto:Incipit01 rdf:type owl:NamedIndividual ,
+                           sunonto:Incipit ;
+                  crm:P102_has_title sunonto:NotteDInverno ;
+                  sunonto:hasGenre sunonto:RomanzoNebbia .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Incipit01Creation
+sunonto:Incipit01Creation rdf:type owl:NamedIndividual ,
+                                   lrmoo:F28_Expression_Creation ;
+                          lrmoo:R17_created sunonto:Incipit01 ;
+                          crm:P14_carried_out_by sunonto:ItaloCalvinoIntradiegetic .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Incipit02
+sunonto:Incipit02 rdf:type owl:NamedIndividual ,
+                           sunonto:Incipit ,
+                           sunonto:RomanzoPolacco ;
+                  crm:P102_has_title sunonto:AbitatoMalbork ;
+                  crm:P72_has_language sunonto:Polacco ;
+                  sunonto:hasGenre sunonto:RomanzoCorposo .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Incipit02Creation
+sunonto:Incipit02Creation rdf:type owl:NamedIndividual ,
+                                   lrmoo:F28_Expression_Creation ;
+                          lrmoo:R17_created sunonto:Incipit02 ;
+                          crm:P14_carried_out_by sunonto:TazioBazakbal .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Incipit03
+sunonto:Incipit03 rdf:type owl:NamedIndividual ,
+                           sunonto:Incipit ,
+                           sunonto:RomanzoCimmerico ;
+                  crm:P102_has_title sunonto:CostaScoscesa ;
+                  crm:P72_has_language sunonto:Cimmerio ;
+                  sunonto:hasGenre sunonto:RomanzoSimbolico .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Incipit03Creation
+sunonto:Incipit03Creation rdf:type owl:NamedIndividual ,
+                                   lrmoo:F28_Expression_Creation ;
+                          lrmoo:R17_created sunonto:Incipit03 ;
+                          crm:P14_carried_out_by sunonto:UkkoAhti .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Incipit04
+sunonto:Incipit04 rdf:type owl:NamedIndividual ,
+                           sunonto:Incipit ,
+                           sunonto:RomanzoCimbrico ;
+                  lrmoo:R76_is_derivative_of sunonto:Incipit05 ;
+                  crm:P102_has_title sunonto:IlVentoELaVertigine ;
+                  crm:P72_has_language sunonto:Cimbro ;
+                  sunonto:hasGenre sunonto:RomanzoPolitico .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Incipit04Creation
+sunonto:Incipit04Creation rdf:type owl:NamedIndividual ,
+                                   lrmoo:F28_Expression_Creation ;
+                          lrmoo:R17_created sunonto:Incipit04 ;
+                          crm:P14_carried_out_by sunonto:VortsViljandi ;
+                          crm:P32_used_general_technique sunonto:Translation .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Incipit05
+sunonto:Incipit05 rdf:type owl:NamedIndividual ,
+                           sunonto:Incipit ,
+                           sunonto:RomanzoFrancese ;
+                  lrmoo:R76_is_derivative_of sunonto:Incipit02 ;
+                  crm:P102_has_title sunonto:OmbraSAddensa ;
+                  crm:P72_has_language sunonto:Francese ;
+                  sunonto:hasGenre sunonto:RomanzoCritico .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Incipit05Creation
+sunonto:Incipit05Creation rdf:type owl:NamedIndividual ,
+                                   lrmoo:F28_Expression_Creation ;
+                          lrmoo:R17_created sunonto:Incipit05 ;
+                          crm:P14_carried_out_by sunonto:BertrandVandelverde ;
+                          crm:P32_used_general_technique sunonto:Translation .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Incipit06
+sunonto:Incipit06 rdf:type owl:NamedIndividual ,
+                           sunonto:Incipit ,
+                           sunonto:RomanzoSvizzero ;
+                  lrmoo:R76_is_derivative_of sunonto:Incipit05 ;
+                  crm:P102_has_title sunonto:LineeCheSAllacciano ;
+                  crm:P72_has_language sunonto:Svizzero ;
+                  sunonto:hasGenre sunonto:RomanzoAngoscia .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Incipit06Creation
+sunonto:Incipit06Creation rdf:type owl:NamedIndividual ,
+                                   lrmoo:F28_Expression_Creation ;
+                          lrmoo:R17_created sunonto:Incipit06 ;
+                          crm:P14_carried_out_by sunonto:SilasFlannery ;
+                          crm:P32_used_general_technique sunonto:Imitation .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Incipit07
+sunonto:Incipit07 rdf:type owl:NamedIndividual ,
+                           sunonto:Incipit ,
+                           sunonto:RomanzoSvizzero ;
+                  lrmoo:R76_is_derivative_of sunonto:Incipit06 ;
+                  crm:P102_has_title sunonto:LineeCheSIntrecciano ;
+                  crm:P72_has_language sunonto:Svizzero ;
+                  sunonto:hasGenre sunonto:RomanzoLogico .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Incipit07Creation
+sunonto:Incipit07Creation rdf:type owl:NamedIndividual ,
+                                   lrmoo:F28_Expression_Creation ;
+                          lrmoo:R17_created sunonto:Incipit07 ;
+                          crm:P14_carried_out_by sunonto:SilasFlannery .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Incipit08
+sunonto:Incipit08 rdf:type owl:NamedIndividual ,
+                           sunonto:Incipit ,
+                           sunonto:RomanzoGiapponese ;
+                  lrmoo:R76_is_derivative_of sunonto:Incipit07 ;
+                  crm:P102_has_title sunonto:FoglieIlluminate ;
+                  crm:P72_has_language sunonto:Giapponese ;
+                  sunonto:hasGenre sunonto:RomanzoPerversione .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Incipit08Creation
+sunonto:Incipit08Creation rdf:type owl:NamedIndividual ,
+                                   lrmoo:F28_Expression_Creation ;
+                          lrmoo:R17_created sunonto:Incipit08 ;
+                          crm:P14_carried_out_by sunonto:TakakumiIkoka .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Incipit09
+sunonto:Incipit09 rdf:type owl:NamedIndividual ,
+                           sunonto:Incipit ,
+                           sunonto:RomanzoIrcanico ;
+                  lrmoo:R76_is_derivative_of sunonto:Incipit08 ;
+                  crm:P102_has_title sunonto:FossaVuota ;
+                  crm:P72_has_language sunonto:Ircanico ;
+                  sunonto:hasGenre sunonto:RomanzoTellurico .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Incipit09Creation
+sunonto:Incipit09Creation rdf:type owl:NamedIndividual ,
+                                   lrmoo:F28_Expression_Creation ;
+                          lrmoo:R17_created sunonto:Incipit09 ;
+                          crm:P14_carried_out_by sunonto:CalixtoBandera .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Incipit10
+sunonto:Incipit10 rdf:type owl:NamedIndividual ,
+                           sunonto:Incipit ;
+                  lrmoo:R76_is_derivative_of sunonto:Incipit09 ;
+                  crm:P102_has_title sunonto:StoriaLaggiù ;
+                  sunonto:hasGenre sunonto:RomanzoApocalittico .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Incipit10Creation
+sunonto:Incipit10Creation rdf:type owl:NamedIndividual ,
+                                   lrmoo:F28_Expression_Creation ;
+                          lrmoo:R17_created sunonto:Incipit10 ;
+                          crm:P14_carried_out_by sunonto:AnatolyAnatolin .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Ircanico
+sunonto:Ircanico rdf:type owl:NamedIndividual ,
+                          crm:E56_Language ;
+                 sunonto:isFictional "true"^^xsd:boolean .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Irenio
+sunonto:Irenio rdf:type owl:NamedIndividual ;
+               sunonto:appearsInFrame sunonto:FrameChapter03 ,
+                                      sunonto:FrameChapter07 ;
+               sunonto:hasRole sunonto:AssistantRole .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/IrinaPiperin01
+sunonto:IrinaPiperin01 rdf:type owl:NamedIndividual ,
+                                crm:E39_Actor ;
+                       sunonto:appearsInIncipit sunonto:Incipit04 ;
+                       sunonto:hasRole sunonto:ObjectOfWillRole .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/IrnerioAutonymo
+sunonto:IrnerioAutonymo rdf:type owl:NamedIndividual ;
+                        sunonto:appearsInFrame sunonto:FrameChapter03 ,
+                                               sunonto:FrameChapter07 ;
+                        sunonto:hasRole sunonto:CoprotagonistRole .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/ItaloCalvinoExtradiegetic
+sunonto:ItaloCalvinoExtradiegetic rdf:type owl:NamedIndividual .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/ItaloCalvinoIntradiegetic
+sunonto:ItaloCalvinoIntradiegetic rdf:type owl:NamedIndividual .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Jacinta01
+sunonto:Jacinta01 rdf:type owl:NamedIndividual ,
+                           crm:E39_Actor ;
+                  sunonto:appearsInIncipit sunonto:Incipit10 ;
+                  sunonto:hasRole sunonto:ObjectOfWillRole .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/JamesJoyce
+sunonto:JamesJoyce rdf:type owl:NamedIndividual ,
+                            sunonto:RealAuthor .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Jojo01
+sunonto:Jojo01 rdf:type owl:NamedIndividual ,
+                        crm:E39_Actor ;
+               sunonto:appearsInIncipit sunonto:Incipit05 ;
+               sunonto:hasRole sunonto:AntagonistRole .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Kauderer01
+sunonto:Kauderer01 rdf:type owl:NamedIndividual ,
+                            crm:E39_Actor ;
+                   sunonto:appearsInIncipit sunonto:Incipit02 ;
+                   sunonto:hasRole sunonto:CoprotagonistRole .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Kauderer02
+sunonto:Kauderer02 rdf:type owl:NamedIndividual ,
+                            crm:E39_Actor ;
+                   sunonto:appearsInIncipit sunonto:Incipit03 ;
+                   sunonto:hasRole sunonto:CoprotagonistRole .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Lago
+sunonto:Lago rdf:type owl:NamedIndividual ,
+                      sunonto:RealPlace ;
+             sunonto:appearsInIncipit sunonto:Incipit08 ;
+             sunonto:isFictional "false"^^xsd:boolean .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/LeMilleEUnaNotte
+sunonto:LeMilleEUnaNotte rdf:type owl:NamedIndividual ,
+                                  <http://purl.org/dc/terms/BibliographicResource> .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/LeMilleEUnaNotteAuthor
+sunonto:LeMilleEUnaNotteAuthor rdf:type owl:NamedIndividual ;
+                               sunonto:isUnknown "true"^^xsd:boolean .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/LemilleeunanotteCreation
+sunonto:LemilleeunanotteCreation rdf:type owl:NamedIndividual ,
+                                          lrmoo:F28_Expression_Creation ;
+                                 lrmoo:R17_created sunonto:LeMilleEUnaNotte ;
+                                 crm:P14_carried_out_by sunonto:LeMilleEUnaNotteAuthor .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Lettore
+sunonto:Lettore rdf:type owl:NamedIndividual ,
+                         crm:E39_Actor ;
+                sunonto:appearsInFrame sunonto:FrameChapter01 ,
+                                       sunonto:FrameChapter02 ,
+                                       sunonto:FrameChapter03 ,
+                                       sunonto:FrameChapter04 ,
+                                       sunonto:FrameChapter05 ,
+                                       sunonto:FrameChapter06 ,
+                                       sunonto:FrameChapter07 ,
+                                       sunonto:FrameChapter08 ,
+                                       sunonto:FrameChapter09 ,
+                                       sunonto:FrameChapter10 ,
+                                       sunonto:FrameChapter11 ,
+                                       sunonto:FrameChapter12 ;
+                sunonto:hasRole sunonto:ProtagonistRole .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Lettrice
+sunonto:Lettrice rdf:type owl:NamedIndividual ,
+                          crm:E39_Actor ;
+                 sunonto:appearsInFrame sunonto:FrameChapter02 ,
+                                        sunonto:FrameChapter03 ,
+                                        sunonto:FrameChapter04 ,
+                                        sunonto:FrameChapter05 ,
+                                        sunonto:FrameChapter07 ,
+                                        sunonto:FrameChapter08 ,
+                                        sunonto:FrameChapter10 ;
+                 sunonto:hasRole sunonto:CoprotagonistRole .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/LettriceSullaSdraio
+sunonto:LettriceSullaSdraio rdf:type owl:NamedIndividual ,
+                                     crm:E39_Actor ;
+                            sunonto:appearsInFrame sunonto:FrameChapter08 ;
+                            sunonto:resembles sunonto:Lettrice ;
+                            sunonto:isUnknown "true"^^xsd:boolean .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Librarian
+sunonto:Librarian rdf:type owl:NamedIndividual ,
+                           crm:E39_Actor ;
+                  sunonto:appearsInFrame sunonto:FrameChapter02 ;
+                  sunonto:isUnknown "true"^^xsd:boolean .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Libreria
+sunonto:Libreria rdf:type owl:NamedIndividual ;
+                 sunonto:appearsInFrame sunonto:FrameChapter01 ,
+                                        sunonto:FrameChapter02 ;
+                 sunonto:isFictional "true"^^xsd:boolean .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/LineeCheSAllacciano
+sunonto:LineeCheSAllacciano rdf:type owl:NamedIndividual ,
+                                     sunonto:IncipitTitle ;
+                            crm:P190_has_symbolic_content "In una rete di linee che s'allacciano" .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/LineeCheSIntrecciano
+sunonto:LineeCheSIntrecciano rdf:type owl:NamedIndividual ,
+                                      sunonto:IncipitTitle ;
+                             crm:P190_has_symbolic_content "In una rete di linee che s'intrecciano" .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Lorna01
+sunonto:Lorna01 rdf:type owl:NamedIndividual ,
+                         crm:E39_Actor ;
+                sunonto:appearsInIncipit sunonto:Incipit06 ;
+                sunonto:hasRole sunonto:ObjectOfWillRole .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Lorna02
+sunonto:Lorna02 rdf:type owl:NamedIndividual ,
+                         crm:E39_Actor ;
+                sunonto:appearsInIncipit sunonto:Incipit07 ;
+                sunonto:hasRole sunonto:ObjectOfWillRole .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Lotaria
+sunonto:Lotaria rdf:type owl:NamedIndividual ,
+                         crm:E39_Actor ;
+                sunonto:appearsInFrame sunonto:FrameChapter03 ,
+                                       sunonto:FrameChapter04 ,
+                                       sunonto:FrameChapter05 ,
+                                       sunonto:FrameChapter08 .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Macao
+sunonto:Macao rdf:type owl:NamedIndividual ,
+                       crm:E53_Place ;
+              sunonto:appearsInIncipit sunonto:Incipit05 ;
+              sunonto:isFictional "false"^^xsd:boolean .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Makiko01
+sunonto:Makiko01 rdf:type owl:NamedIndividual ,
+                          crm:E39_Actor ;
+                 sunonto:appearsInIncipit sunonto:Incipit08 ;
+                 sunonto:hasRole sunonto:ObjectOfWillRole .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/MapleRoad
+sunonto:MapleRoad rdf:type owl:NamedIndividual ,
+                           crm:E53_Place ;
+                  sunonto:appearsInIncipit sunonto:Incipit06 .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/MaranaDossier
+sunonto:MaranaDossier rdf:type owl:NamedIndividual ,
+                               sunonto:OtherFragments ;
+                      sunonto:appearsInFrame sunonto:FrameChapter06 .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/MetaDiegeticLevel
+sunonto:MetaDiegeticLevel rdf:type owl:NamedIndividual ,
+                                   sunonto:NarrativeLevel .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Modification
+sunonto:Modification rdf:type owl:NamedIndividual ,
+                              sunonto:TextualActivity .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/MoglieSultano
+sunonto:MoglieSultano rdf:type owl:NamedIndividual ,
+                               crm:E39_Actor ;
+                      sunonto:appearsInFrame sunonto:FrameChapter06 ;
+                      sunonto:resembles sunonto:Lettrice .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/MorjotieStubbs01
+sunonto:MorjotieStubbs01 rdf:type owl:NamedIndividual ,
+                                  crm:E39_Actor ;
+                         sunonto:appearsInIncipit sunonto:Incipit06 ;
+                         sunonto:hasRole sunonto:CoprotagonistRole .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Nacho01
+sunonto:Nacho01 rdf:type owl:NamedIndividual ,
+                         crm:E39_Actor ;
+                sunonto:appearsInIncipit sunonto:Incipit04 ;
+                sunonto:hasRole sunonto:ProtagonistRole .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/NotteDInverno
+sunonto:NotteDInverno rdf:type owl:NamedIndividual ,
+                               sunonto:IncipitTitle ;
+                      crm:P190_has_symbolic_content "Se una notte d'inverno un viaggiatore" .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/NuovoTitania
+sunonto:NuovoTitania rdf:type owl:NamedIndividual ,
+                              crm:E53_Place ;
+                     sunonto:appearsInIncipit sunonto:Incipit04 .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/OEPHLW
+sunonto:OEPHLW rdf:type owl:NamedIndividual ,
+                        crm:E74_Group ;
+               sunonto:appearsInFrame sunonto:FrameChapter06 .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/ObjectOfWillRole
+sunonto:ObjectOfWillRole rdf:type owl:NamedIndividual ,
+                                  sunonto:NovelRole .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/OmbraSAddensa
+sunonto:OmbraSAddensa rdf:type owl:NamedIndividual ,
+                               sunonto:IncipitTitle ;
+                      crm:P190_has_symbolic_content "Guarda in basso dove l'ombra s'addensa" .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Omero
+sunonto:Omero rdf:type owl:NamedIndividual ,
+                       sunonto:RealAuthor .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Oquedal
+sunonto:Oquedal rdf:type owl:NamedIndividual ,
+                         sunonto:FictionalPlace ;
+                sunonto:appearsInIncipit sunonto:Incipit09 ;
+                sunonto:isFictional "true"^^xsd:boolean .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/OsservatorioMeteorologico
+sunonto:OsservatorioMeteorologico rdf:type owl:NamedIndividual ,
+                                           crm:E53_Place ;
+                                  sunonto:appearsInIncipit sunonto:Incipit03 ;
+                                  sunonto:isFictional "true"^^xsd:boolean .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/OsteriaLaStellaDellaSvezia
+sunonto:OsteriaLaStellaDellaSvezia rdf:type owl:NamedIndividual ,
+                                            crm:E53_Place ;
+                                   sunonto:appearsInIncipit sunonto:Incipit03 ;
+                                   sunonto:isFictional "true"^^xsd:boolean .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Parigi
+sunonto:Parigi rdf:type owl:NamedIndividual ,
+                        crm:E53_Place ;
+               sunonto:appearsInIncipit sunonto:Incipit05 ;
+               sunonto:isFictional "false"^^xsd:boolean .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/PensioneKudgiwa
+sunonto:PensioneKudgiwa rdf:type owl:NamedIndividual ,
+                                 crm:E53_Place ;
+                        sunonto:appearsInIncipit sunonto:Incipit03 ;
+                        sunonto:isFictional "true"^^xsd:boolean .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Petkwo
+sunonto:Petkwo rdf:type owl:NamedIndividual ,
+                        crm:E53_Place ;
+               sunonto:isFictional "true"^^xsd:boolean .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/PlantWill
+sunonto:PlantWill rdf:type owl:NamedIndividual ,
+                           sunonto:WIll ;
+                  crm:P190_has_symbolic_content "Il romanzo che più vorrei leggere in questo momento dovrebbe avere come forza motrice solo la voglia di raccontare, d'accumulare storie su storie, senza petendere d'importi una visione del mondo, ma solo di farti assistere alla propria crescita, come una pianta, un aggrovigliarsi come di rami e di foglie" .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Plotino
+sunonto:Plotino rdf:type owl:NamedIndividual ,
+                         sunonto:RealAuthor .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Polacco
+sunonto:Polacco rdf:type owl:NamedIndividual ,
+                         crm:E56_Language ;
+                sunonto:isFictional "false"^^xsd:boolean .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/PonteDiBercy
+sunonto:PonteDiBercy rdf:type owl:NamedIndividual ,
+                              crm:E53_Place ;
+                     sunonto:appearsInIncipit sunonto:Incipit05 ;
+                     sunonto:isFictional "false"^^xsd:boolean .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Postfazione
+sunonto:Postfazione rdf:type owl:NamedIndividual ,
+                             sunonto:Afterword ;
+                    sunonto:feeds sunonto:ExtraDiegeticLevel .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/PostfazioneCreation
+sunonto:PostfazioneCreation rdf:type owl:NamedIndividual ,
+                                     lrmoo:F28_Expression_Creation ;
+                            lrmoo:R17_created sunonto:Postfazione ;
+                            crm:P14_carried_out_by sunonto:GiovanniRaboni .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Preface
+sunonto:Preface rdf:type owl:NamedIndividual ,
+                         sunonto:Preface ;
+                sunonto:feeds sunonto:ExtraDiegeticLevel .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/PrefaceCreation
+sunonto:PrefaceCreation rdf:type owl:NamedIndividual ,
+                                 lrmoo:F28_Expression_Creation ;
+                        lrmoo:R17_created sunonto:Preface ;
+                        crm:P14_carried_out_by sunonto:ItaloCalvinoExtradiegetic .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/ProfessorKawasaki01
+sunonto:ProfessorKawasaki01 rdf:type owl:NamedIndividual ,
+                                     crm:E39_Actor ;
+                            sunonto:appearsInIncipit sunonto:Incipit08 .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Prospettiva
+sunonto:Prospettiva rdf:type owl:NamedIndividual ,
+                             sunonto:FictionalPlace ;
+                    sunonto:appearsInIncipit sunonto:Incipit10 ;
+                    sunonto:isFictional "true"^^xsd:boolean .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/ProtagonistRole
+sunonto:ProtagonistRole rdf:type owl:NamedIndividual ,
+                                 sunonto:NovelRole .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/RomanzoAngoscia
+sunonto:RomanzoAngoscia rdf:type owl:NamedIndividual ,
+                                 sunonto:Genre ;
+                        crm:P190_has_symbolic_content "Il romanzo dell'angoscia" .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/RomanzoApocalittico
+sunonto:RomanzoApocalittico rdf:type owl:NamedIndividual ,
+                                     sunonto:Genre ;
+                            crm:P190_has_symbolic_content "Il romanzo apocalittico" .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/RomanzoCorposo
+sunonto:RomanzoCorposo rdf:type owl:NamedIndividual ,
+                                sunonto:Genre ;
+                       crm:P190_has_symbolic_content "Il romanzo dell'esperienza corposa" .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/RomanzoCritico
+sunonto:RomanzoCritico rdf:type owl:NamedIndividual ,
+                                sunonto:Genre ;
+                       crm:P190_has_symbolic_content "Il romanzo critico-brutale" .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/RomanzoLogico
+sunonto:RomanzoLogico rdf:type owl:NamedIndividual ,
+                               sunonto:Genre ;
+                      crm:P190_has_symbolic_content "Il romanzo logico-geometrico" .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/RomanzoNebbia
+sunonto:RomanzoNebbia rdf:type owl:NamedIndividual ,
+                               sunonto:Genre ;
+                      crm:P190_has_symbolic_content "Il romanzo della nebbia" .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/RomanzoPerversione
+sunonto:RomanzoPerversione rdf:type owl:NamedIndividual ,
+                                    sunonto:Genre ;
+                           crm:P190_has_symbolic_content "Il romanzo della perversione" .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/RomanzoPolitico
+sunonto:RomanzoPolitico rdf:type owl:NamedIndividual ,
+                                 sunonto:Genre ;
+                        crm:P190_has_symbolic_content "Il romanzo politico-esistenziale" .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/RomanzoSimbolico
+sunonto:RomanzoSimbolico rdf:type owl:NamedIndividual ,
+                                  sunonto:Genre ;
+                         crm:P190_has_symbolic_content "Il romanzo simbolico interpretativo" .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/RomanzoTellurico
+sunonto:RomanzoTellurico rdf:type owl:NamedIndividual ,
+                                  sunonto:Genre ;
+                         crm:P190_has_symbolic_content "Il romanzo tellurico-primordiale" .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/RuediLoSvizzero01
+sunonto:RuediLoSvizzero01 rdf:type owl:NamedIndividual ,
+                                   crm:E39_Actor ;
+                          sunonto:appearsInIncipit sunonto:Incipit05 ;
+                          sunonto:hasRole sunonto:ProtagonistRole .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/SeUnaNotteDInvernoLibro
+sunonto:SeUnaNotteDInvernoLibro rdf:type owl:NamedIndividual ,
+                                         sunonto:RealExpression ;
+                                lrmoo:R3i_realises sunonto:SeUnaNotteDInvernoOpera ;
+                                lrmoo:R4i_is_embodied_in sunonto:SeUnaNotteDInvernoUnViaggiatoreOscarMondadori .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/SeUnaNotteDInvernoOpera
+sunonto:SeUnaNotteDInvernoOpera rdf:type owl:NamedIndividual ,
+                                         lrmoo:F1_Work .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/SeUnaNotteDInvernoOperaCreation
+sunonto:SeUnaNotteDInvernoOperaCreation rdf:type owl:NamedIndividual ,
+                                                 lrmoo:F27_Work_Creation ;
+                                        lrmoo:R16_created sunonto:SeUnaNotteDInvernoOpera .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/SeUnaNotteDInvernoUnViaggiatoreOscarMondadori
+sunonto:SeUnaNotteDInvernoUnViaggiatoreOscarMondadori rdf:type owl:NamedIndividual ,
+                                                               lrmoo:F3_Manifestation ;
+                                                      lrmoo:R4_embodies sunonto:SeUnaNotteDInvernoLibro .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/SeUnaNotteDinvernoCreation
+sunonto:SeUnaNotteDinvernoCreation rdf:type owl:NamedIndividual ,
+                                            lrmoo:F28_Expression_Creation ;
+                                   lrmoo:R17_created sunonto:SeUnaNotteDInvernoLibro ;
+                                   crm:P14_carried_out_by sunonto:ItaloCalvinoExtradiegetic .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/SezioneD
+sunonto:SezioneD rdf:type owl:NamedIndividual ,
+                          sunonto:FictionalPlace ;
+                 sunonto:appearsInIncipit sunonto:Incipit10 ;
+                 sunonto:isFictional "true"^^xsd:boolean .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Sheila
+sunonto:Sheila rdf:type owl:NamedIndividual ,
+                        crm:E39_Actor ;
+               sunonto:appearsInFrame sunonto:FrameChapter09 ;
+               sunonto:hasAlternate sunonto:Corinna .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Sibylle01
+sunonto:Sibylle01 rdf:type owl:NamedIndividual ,
+                           crm:E39_Actor ;
+                  sunonto:appearsInIncipit sunonto:Incipit05 .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/SignorOkeda01
+sunonto:SignorOkeda01 rdf:type owl:NamedIndividual ,
+                               crm:E39_Actor ;
+                      sunonto:appearsInIncipit sunonto:Incipit08 ;
+                      sunonto:hasRole sunonto:CoprotagonistRole .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/SignoraMiyagi01
+sunonto:SignoraMiyagi01 rdf:type owl:NamedIndividual ,
+                                 crm:E39_Actor ;
+                        sunonto:appearsInIncipit sunonto:Incipit08 ;
+                        sunonto:hasRole sunonto:ObjectOfWillRole .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/SilasFlannery
+sunonto:SilasFlannery rdf:type owl:NamedIndividual ;
+                      sunonto:appearsInFrame sunonto:FrameChapter06 ,
+                                             sunonto:FrameChapter07 ,
+                                             sunonto:FrameChapter08 .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/SilasJournal
+sunonto:SilasJournal rdf:type owl:NamedIndividual ,
+                              sunonto:OtherFragments ;
+                     sunonto:appearsInFrame sunonto:FrameChapter08 .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/SilasJournalCreation
+sunonto:SilasJournalCreation rdf:type owl:NamedIndividual ,
+                                      lrmoo:F28_Expression_Creation ;
+                             lrmoo:R17_created sunonto:SilasJournal ;
+                             crm:P14_carried_out_by sunonto:SilasFlannery .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/SirDavidBrewster
+sunonto:SirDavidBrewster rdf:type owl:NamedIndividual ;
+                         crm:P14i_performed sunonto:TreatiseCreation .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/StanzaCatoptrica
+sunonto:StanzaCatoptrica rdf:type owl:NamedIndividual ,
+                                  crm:E53_Place ;
+                         sunonto:appearsInIncipit sunonto:Incipit07 .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Stazione
+sunonto:Stazione rdf:type owl:NamedIndividual ,
+                          crm:E53_Place ;
+                 sunonto:appearsInIncipit sunonto:Incipit01 ;
+                 sunonto:isFictional "true"^^xsd:boolean .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/StoriaLaggiù
+sunonto:StoriaLaggiù rdf:type owl:NamedIndividual ,
+                              sunonto:IncipitTitle ;
+                     crm:P190_has_symbolic_content "Quale storia laggiù attende alla fine?" .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Svizzero
+sunonto:Svizzero rdf:type owl:NamedIndividual ,
+                          crm:E56_Language ;
+                 sunonto:isFictional "false"^^xsd:boolean .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/TakakumiIkoka
+sunonto:TakakumiIkoka rdf:type owl:NamedIndividual ;
+                      sunonto:appearsInFrame sunonto:FrameChapter08 ,
+                                             sunonto:FrameChapter09 .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/TazioBazakbal
+sunonto:TazioBazakbal rdf:type owl:NamedIndividual ;
+                      sunonto:appearsInFrame sunonto:FrameChapter02 ,
+                                             sunonto:FrameChapter05 .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Translation
+sunonto:Translation rdf:type owl:NamedIndividual ,
+                             sunonto:TextualActivity .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/TransparencyWill
+sunonto:TransparencyWill rdf:type owl:NamedIndividual ,
+                                  sunonto:WIll ;
+                         crm:P190_has_symbolic_content "I romanzi che m'attirano di più sono quelli che creano un'illusione di trasparenza intorno a un nodo di rapporti umani che è quanto di più oscuro, crudele e perverso" .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/TreatiseCreation
+sunonto:TreatiseCreation rdf:type owl:NamedIndividual ,
+                                  lrmoo:F28_Expression_Creation ;
+                         lrmoo:R17_created sunonto:ATreatiseOnNewPhilosophicalInstruments .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/UkkoAhti
+sunonto:UkkoAhti rdf:type owl:NamedIndividual ;
+                 sunonto:appearsInFrame sunonto:FrameChapter04 ,
+                                        sunonto:FrameChapter05 .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/UndefinedWill
+sunonto:UndefinedWill rdf:type owl:NamedIndividual ,
+                               sunonto:WIll ;
+                      crm:P190_has_symbolic_content "Il libro che ora vorrei leggere è un romanzo in cui si senta la storia che arriva, come un tuono ancora confuso, la storia quella storica insieme al destino delle persone, un romanzo che dia il senso di stare vivendo uno sconvolgimento che ancora non ha un nome, non ha preso forma" .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Università
+sunonto:Università rdf:type owl:NamedIndividual ;
+                   sunonto:appearsInFrame sunonto:FrameChapter03 ;
+                   sunonto:isFictional "true"^^xsd:boolean .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/UzziTuzii
+sunonto:UzziTuzii rdf:type owl:NamedIndividual ,
+                           crm:E39_Actor ;
+                  sunonto:appearsInFrame sunonto:FrameChapter03 ,
+                                         sunonto:FrameChapter04 .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Valeriano01
+sunonto:Valeriano01 rdf:type owl:NamedIndividual ,
+                             crm:E39_Actor ;
+                    sunonto:appearsInIncipit sunonto:Incipit04 ;
+                    sunonto:hasRole sunonto:CoprotagonistRole .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/VladaTatarescu01
+sunonto:VladaTatarescu01 rdf:type owl:NamedIndividual ,
+                                  crm:E39_Actor ;
+                         sunonto:appearsInIncipit sunonto:Incipit05 ;
+                         sunonto:hasRole sunonto:AntagonistRole .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/VortsViljandi
+sunonto:VortsViljandi rdf:type owl:NamedIndividual ;
+                      sunonto:appearsInFrame sunonto:FrameChapter04 .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Will01
+sunonto:Will01 rdf:type owl:NamedIndividual ,
+                        sunonto:Willing ;
+               crm:P14_carried_out_by sunonto:Lettrice ;
+               sunonto:appearsInFrame sunonto:FrameChapter02 ;
+               sunonto:expresses sunonto:ConcreteWill .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Will02
+sunonto:Will02 rdf:type owl:NamedIndividual ,
+                        sunonto:Willing ;
+               crm:P14_carried_out_by sunonto:Lettrice ;
+               sunonto:appearsInFrame sunonto:FrameChapter04 ;
+               sunonto:expresses sunonto:UndefinedWill .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Will03
+sunonto:Will03 rdf:type owl:NamedIndividual ,
+                        sunonto:Willing ;
+               crm:P14_carried_out_by sunonto:Lettrice ;
+               sunonto:appearsInFrame sunonto:FrameChapter05 ;
+               sunonto:expresses sunonto:PlantWill .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Will04
+sunonto:Will04 rdf:type owl:NamedIndividual ,
+                        sunonto:Willing ;
+               crm:P14_carried_out_by sunonto:Bagnante ;
+               sunonto:appearsInFrame sunonto:FrameChapter06 ;
+               sunonto:expresses sunonto:DiscomfortWIll .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Will05
+sunonto:Will05 rdf:type owl:NamedIndividual ,
+                        sunonto:Willing ;
+               crm:P14_carried_out_by sunonto:Lettrice ;
+               sunonto:appearsInFrame sunonto:FrameChapter07 ;
+               sunonto:expresses sunonto:ChessWIll .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Will06
+sunonto:Will06 rdf:type owl:NamedIndividual ,
+                        sunonto:Willing ;
+               crm:P14_carried_out_by sunonto:Lettrice ;
+               sunonto:appearsInFrame sunonto:FrameChapter08 ;
+               sunonto:expresses sunonto:TransparencyWill .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Will07
+sunonto:Will07 rdf:type owl:NamedIndividual ,
+                        sunonto:Willing ;
+               crm:P14_carried_out_by sunonto:Lettrice ;
+               sunonto:appearsInFrame sunonto:FrameChapter10 ;
+               sunonto:expresses sunonto:EndWill .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Writing
+sunonto:Writing rdf:type owl:NamedIndividual ,
+                         sunonto:TextualActivity .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Zwida01
+sunonto:Zwida01 rdf:type owl:NamedIndividual ,
+                         crm:E39_Actor ;
+                sunonto:appearsInIncipit sunonto:Incipit02 ;
+                sunonto:hasRole sunonto:ObjectOfWillRole ;
+                sunonto:resembles sunonto:Lettrice .
+
+
+###  http://www.semanticweb.org/chiarafalcone/ontologies/2026/5/untitled-ontology-8/Zwida02
+sunonto:Zwida02 rdf:type owl:NamedIndividual ,
+                         crm:E39_Actor ;
+                sunonto:appearsInIncipit sunonto:Incipit03 ;
+                sunonto:hasRole sunonto:ObjectOfWillRole ;
+                sunonto:resembles sunonto:Lettrice .
+
+
+#################################################################
+#    Rules
+#################################################################
+
+:author rdf:type <http://www.w3.org/2003/11/swrl#Variable> .
+
+:expressioncreation rdf:type <http://www.w3.org/2003/11/swrl#Variable> .
+
+:expression rdf:type <http://www.w3.org/2003/11/swrl#Variable> .
+
+:x rdf:type <http://www.w3.org/2003/11/swrl#Variable> .
+
+:w rdf:type <http://www.w3.org/2003/11/swrl#Variable> .
+
+:i rdf:type <http://www.w3.org/2003/11/swrl#Variable> .
+
+:y rdf:type <http://www.w3.org/2003/11/swrl#Variable> .
+
+:g rdf:type <http://www.w3.org/2003/11/swrl#Variable> .
+
+:z rdf:type <http://www.w3.org/2003/11/swrl#Variable> .
+
+sunonto:x rdf:type <http://www.w3.org/2003/11/swrl#Variable> .
+
+sunonto:y rdf:type <http://www.w3.org/2003/11/swrl#Variable> .
+
+sunonto:z rdf:type <http://www.w3.org/2003/11/swrl#Variable> .
+
+[ <http://swrl.stanford.edu/ontologies/3.3/swrla.owl#isRuleEnabled> "true"^^xsd:boolean ;
+   rdfs:comment "" ;
+   rdfs:label "fictionalAuthor_rule" ;
+   rdf:type <http://www.w3.org/2003/11/swrl#Imp> ;
+   <http://www.w3.org/2003/11/swrl#body> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#propertyPredicate> crm:P14i_performed ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> :author ;
+                                                       <http://www.w3.org/2003/11/swrl#argument2> :expressioncreation
+                                                     ] ;
+                                           rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                      rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                                  <http://www.w3.org/2003/11/swrl#classPredicate> lrmoo:F28_Expression_Creation ;
+                                                                  <http://www.w3.org/2003/11/swrl#argument1> :expressioncreation
+                                                                ] ;
+                                                      rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                 rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                             <http://www.w3.org/2003/11/swrl#propertyPredicate> lrmoo:R17_created ;
+                                                                             <http://www.w3.org/2003/11/swrl#argument1> :expressioncreation ;
+                                                                             <http://www.w3.org/2003/11/swrl#argument2> :expression
+                                                                           ] ;
+                                                                 rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                            rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                                                        <http://www.w3.org/2003/11/swrl#classPredicate> sunonto:FictionalExpression ;
+                                                                                        <http://www.w3.org/2003/11/swrl#argument1> :expression
+                                                                                      ] ;
+                                                                            rdf:rest rdf:nil
+                                                                          ]
+                                                               ]
+                                                    ]
+                                         ] ;
+   <http://www.w3.org/2003/11/swrl#head> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#classPredicate> sunonto:FictionalAuthor ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> :author
+                                                     ] ;
+                                           rdf:rest rdf:nil
+                                         ]
+ ] .
+
+[ <http://swrl.stanford.edu/ontologies/3.3/swrla.owl#isRuleEnabled> "true"^^xsd:boolean ;
+   rdfs:comment "" ;
+   rdfs:label "realAuthor_rule" ;
+   rdf:type <http://www.w3.org/2003/11/swrl#Imp> ;
+   <http://www.w3.org/2003/11/swrl#body> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#propertyPredicate> crm:P14i_performed ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> :author ;
+                                                       <http://www.w3.org/2003/11/swrl#argument2> :expressioncreation
+                                                     ] ;
+                                           rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                      rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                                  <http://www.w3.org/2003/11/swrl#classPredicate> lrmoo:F28_Expression_Creation ;
+                                                                  <http://www.w3.org/2003/11/swrl#argument1> :expressioncreation
+                                                                ] ;
+                                                      rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                 rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                             <http://www.w3.org/2003/11/swrl#propertyPredicate> lrmoo:R17_created ;
+                                                                             <http://www.w3.org/2003/11/swrl#argument1> :expressioncreation ;
+                                                                             <http://www.w3.org/2003/11/swrl#argument2> :expression
+                                                                           ] ;
+                                                                 rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                            rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                                                        <http://www.w3.org/2003/11/swrl#classPredicate> sunonto:RealExpression ;
+                                                                                        <http://www.w3.org/2003/11/swrl#argument1> :expression
+                                                                                      ] ;
+                                                                            rdf:rest rdf:nil
+                                                                          ]
+                                                               ]
+                                                    ]
+                                         ] ;
+   <http://www.w3.org/2003/11/swrl#head> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#classPredicate> sunonto:RealAuthor ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> :author
+                                                     ] ;
+                                           rdf:rest rdf:nil
+                                         ]
+ ] .
+
+[ <http://swrl.stanford.edu/ontologies/3.3/swrla.owl#isRuleEnabled> "true"^^xsd:boolean ;
+   rdfs:comment "" ;
+   rdfs:label "will2genre" ;
+   rdf:type <http://www.w3.org/2003/11/swrl#Imp> ;
+   <http://www.w3.org/2003/11/swrl#body> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#classPredicate> sunonto:Willing ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> :x
+                                                     ] ;
+                                           rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                      rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                  <http://www.w3.org/2003/11/swrl#propertyPredicate> sunonto:expresses ;
+                                                                  <http://www.w3.org/2003/11/swrl#argument1> :x ;
+                                                                  <http://www.w3.org/2003/11/swrl#argument2> :w
+                                                                ] ;
+                                                      rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                 rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                             <http://www.w3.org/2003/11/swrl#propertyPredicate> sunonto:isContained ;
+                                                                             <http://www.w3.org/2003/11/swrl#argument1> :i ;
+                                                                             <http://www.w3.org/2003/11/swrl#argument2> :y
+                                                                           ] ;
+                                                                 rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                            rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                                        <http://www.w3.org/2003/11/swrl#propertyPredicate> sunonto:appearsIn ;
+                                                                                        <http://www.w3.org/2003/11/swrl#argument1> :x ;
+                                                                                        <http://www.w3.org/2003/11/swrl#argument2> :y
+                                                                                      ] ;
+                                                                            rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                                       rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                                                   <http://www.w3.org/2003/11/swrl#propertyPredicate> sunonto:hasGenre ;
+                                                                                                   <http://www.w3.org/2003/11/swrl#argument1> :i ;
+                                                                                                   <http://www.w3.org/2003/11/swrl#argument2> :g
+                                                                                                 ] ;
+                                                                                       rdf:rest rdf:nil
+                                                                                     ]
+                                                                          ]
+                                                               ]
+                                                    ]
+                                         ] ;
+   <http://www.w3.org/2003/11/swrl#head> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#propertyPredicate> sunonto:instruct ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> :w ;
+                                                       <http://www.w3.org/2003/11/swrl#argument2> :g
+                                                     ] ;
+                                           rdf:rest rdf:nil
+                                         ]
+ ] .
+
+[ <http://swrl.stanford.edu/ontologies/3.3/swrla.owl#isRuleEnabled> "true"^^xsd:boolean ;
+   rdfs:comment "" ;
+   rdfs:label "containedframe_rule" ;
+   rdf:type <http://www.w3.org/2003/11/swrl#Imp> ;
+   <http://www.w3.org/2003/11/swrl#body> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#propertyPredicate> sunonto:appearsInFrame ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> :x ;
+                                                       <http://www.w3.org/2003/11/swrl#argument2> :y
+                                                     ] ;
+                                           rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                      rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                  <http://www.w3.org/2003/11/swrl#propertyPredicate> sunonto:isContained ;
+                                                                  <http://www.w3.org/2003/11/swrl#argument1> :y ;
+                                                                  <http://www.w3.org/2003/11/swrl#argument2> :z
+                                                                ] ;
+                                                      rdf:rest rdf:nil
+                                                    ]
+                                         ] ;
+   <http://www.w3.org/2003/11/swrl#head> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#propertyPredicate> sunonto:appearsIn ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> :x ;
+                                                       <http://www.w3.org/2003/11/swrl#argument2> :z
+                                                     ] ;
+                                           rdf:rest rdf:nil
+                                         ]
+ ] .
+
+[ <http://swrl.stanford.edu/ontologies/3.3/swrla.owl#isRuleEnabled> "true"^^xsd:boolean ;
+   rdfs:comment "" ;
+   rdfs:label "containedincipit_rule" ;
+   rdf:type <http://www.w3.org/2003/11/swrl#Imp> ;
+   <http://www.w3.org/2003/11/swrl#body> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#propertyPredicate> sunonto:appearsInIncipit ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> sunonto:x ;
+                                                       <http://www.w3.org/2003/11/swrl#argument2> sunonto:y
+                                                     ] ;
+                                           rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                      rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                  <http://www.w3.org/2003/11/swrl#propertyPredicate> sunonto:isContained ;
+                                                                  <http://www.w3.org/2003/11/swrl#argument1> sunonto:y ;
+                                                                  <http://www.w3.org/2003/11/swrl#argument2> sunonto:z
+                                                                ] ;
+                                                      rdf:rest rdf:nil
+                                                    ]
+                                         ] ;
+   <http://www.w3.org/2003/11/swrl#head> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#propertyPredicate> sunonto:appearsIn ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> sunonto:x ;
+                                                       <http://www.w3.org/2003/11/swrl#argument2> sunonto:z
+                                                     ] ;
+                                           rdf:rest rdf:nil
+                                         ]
+ ] .
+
+[ <http://swrl.stanford.edu/ontologies/3.3/swrla.owl#isRuleEnabled> "true"^^xsd:boolean ;
+   rdfs:comment "" ;
+   rdfs:label "alternate2resembles_rule" ;
+   rdf:type <http://www.w3.org/2003/11/swrl#Imp> ;
+   <http://www.w3.org/2003/11/swrl#body> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#propertyPredicate> sunonto:hasAlternate ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> :x ;
+                                                       <http://www.w3.org/2003/11/swrl#argument2> :y
+                                                     ] ;
+                                           rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                      rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                  <http://www.w3.org/2003/11/swrl#propertyPredicate> sunonto:resembles ;
+                                                                  <http://www.w3.org/2003/11/swrl#argument1> :x ;
+                                                                  <http://www.w3.org/2003/11/swrl#argument2> :z
+                                                                ] ;
+                                                      rdf:rest rdf:nil
+                                                    ]
+                                         ] ;
+   <http://www.w3.org/2003/11/swrl#head> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#propertyPredicate> sunonto:resembles ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> :y ;
+                                                       <http://www.w3.org/2003/11/swrl#argument2> :z
+                                                     ] ;
+                                           rdf:rest rdf:nil
+                                         ]
+ ] .
+
+###  Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi
